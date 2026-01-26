@@ -1,154 +1,156 @@
-# Important information for Deadline 1
-
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 1** *(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))*
-
----
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-This chapter must provide a good overview of the Web API that your group is going to develop during the course, and some insight into the (imaginary) microservice architecture it will be a part of. You should not focus in implementation aspects such as database structure,  interfaces or the request/responses formats. We recommend that you look into existing APIs (see Related work below) before writing the description for your own API.
-
-<h3>Chapter GOALS:</h3>
-<ol>
-<li>Understand what is an API</li>
-<li>Describe the project topic API</li>
-<li>Describe how the API would be used as part of a larger architecture</li>
-</ol>
-</bloquote>
-
-</details>
-
----
-
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 5 points after completing this Chapter. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
-
----
-
 # RESTful API description
+
 ## Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
+As international students, we are often eager to eat "hometown" dishes that are affordable and delicious, and we struggle to figure out what to eat everyday. We are not satisfied with the current situation, and we are not skilled in cooking, so we decided to create the Daily Bowl Management System (DBMS) to improve this. We would like to provide a service for users who want to improve their cooking skills, document their personal recipe collections, and manage their dietary habits efficiently.
 
-Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
+The DBMS API manages the database of recipes, user profiles, and nutritional information. It exposes the interface that allows different types of client to create, and modify cooking data in proper transparency.
 
-Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a Web API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
-
-A really short version of an overview for the RESTful Web API could be: 
-
-<em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your description here*
-
----
-
+This API should exist as a part of an online personal diet or lifestyle management system. For example, both an app aimed at helping people get a healthier lifestyle and an app focused on the recording and sharing of personal recipes could make use of this API.
 
 ## Main concepts and relations
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-<strong>Identify and define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
+The API allows users to manage and share the content of recipes, the system contains a list of **users**, **recipes**, **ingredients** and **meal plans**.
 
-A description of the main concepts for the Forum API could be: 
+- **_Recipe_**: Each recipe contains a _title_, a detailed _cooking procedure_, the _cooking method_, the _cuisine type_ and the number of _servings_.
+  - A recipe serves as the **container** for ingredients. Each recipe may have 1 or more ingredients, and each recipe will belong to 1 user.
+  - For each ingredient included in a recipe, the system records the exact amount and its unit.
+  - Each recipe can be marked as saved by all users.
+- **_Ingredients_**: Each ingredient includes a _name_, _image link_ of the ingredients, _type_(vegetable, meat etc.), and _season_(if applicable, referring to the seasonality of this ingredient, for example the seasonality of watermelon is in season from July to September). Other than that, the ingredients also include detailed _nutrition information_, such as calories, carbohydrates, protein and fat.
+  - Each ingredient can exist independently without recipes.
+  - Ingredients can be liked or disliked by users.
+- **_Users_**: Each user can **create** recipes and **view** recipes created by others.  
+  A user can create multiple recipes and has a profile containing basic security information(_user name, password, email address and account created time_) and a list of specific preferences(_diet type, allergies_).
+  - Users can perform the following activities in the system: **create recipes, mark other users' recipes as saved recipes and maintain a list of preferred and disliked ingredients** as part of their ingredient preferences.
+- **_Meal Plans_**: The system allows users to plan their meals in advance.
+  - Each meal plan belongs to 1 user, and a user can **create** multiple meal plans for specific dates and specific recipes to each plan.
+  - Each meal plan includes _a list of recipes_ that the user intends to cook on _a given date_, enabling efficient and organized meals planning.
 
-<em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
+The entities and the relations between them are illustrated as below:
 
-Include a diagram which shows the relations among concepts.
-
-This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
-
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your text here and draw the diagram*
-
----
+![ER-diagram](uploads/ER-diagram.png)
 
 ## API consumers
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
-</bloquote>
+**Client**: Daily Bowl Management System Dashboard / Command Line
 
-</details>
+The DBMS is a service designed for users to manage their recipe and daily diet. It allows users to create their own recipes, update their allergies and preferences.
 
----
+How to use: Users can send POST requests to /recipes to submit new dish ideas. The body of these requests includes the recipe title, procedure, cooking_method, servings, cuisine, and ingredient references. The client also utilizes GET requests to /recipes to fetch and display all recipes created. When the client updates profile to set own allergies, the client sends PUT request to /users/{id}/allergies; When the client wants to set preferred ingredients, which sends POST requests to /users/{id}/preferences/ingredirents/{id}.
 
-:pencil2: *Write your text here*
+**Auxiliary Service**
 
+Nutrition Report Generator  
+This is a background service that automatically generates a downloadable PDF report summarizing the nutritional value of a user's meal plan.
 
+How to use: The service sends a GET request to /users/{id}/meal-plans to retrieve the list of recipes planned for the selected range. It queries all ingredients in the recipes and makes GET requests to /ingredients/{id}/calories, /ingredients/{id}/carbs, /ingredients/{id}/protein, and /ingredients/{id}/fat to pull nutrition data. It calculates the total intake, and generates a PDF file.
 
 ## Related work
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Find at least one API that resembles the functionality provided by yours. Provide a link to the API documentation. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection with examples from the API. 
+A similar API is Spoonacular: [https://spoonacular.com/food-api/docs](https://spoonacular.com/food-api/docs) .
 
-Finally, provide at least one example client that uses this API explaining a bit what it is doing and how it is using the API.
+The functionality provided by the API includes:
 
-The purpose of this task is to get more familiar with what an API is. This will be helpful in describing your own API. Therefore, it is recommended to do this section after you have decided the topic of your project but before writing your API description.
-</bloquote>
+- **Recipes**
+  - CRUD of recipes
 
-</details>
+  - Get other recipes
+    - Get Similar Recipes given a recipe
 
----
+    - Get Random Recipes
 
+  - Autocomplete Recipe Search
 
+  - Get Analyzed Recipe Instructions
 
-:pencil2: *Write your text here*
+  - Extract Recipe from Website
 
----
+  - Estimate Nutrition by Dish Name/from Image
+
+  - Analyze Recipe
+    - Analyze/Summarize Recipe
+
+    - Analyze Recipe Instructions
+
+    - Classify Cuisine
+
+    - Analyze a Recipe Search Query
+
+- **Ingredients**
+  - CRUD of ingredients
+
+  - Amount
+    - Compute Ingredient Amount
+
+    - Convert Amounts
+
+  - Parse Ingredients
+
+  - Compute Glycemic Load
+
+  - Autocomplete Ingredient Search
+
+  - Get Ingredient Substitutes (by ID)
+
+- **Products**
+  - CRUD of products
+
+  - Grocery Products Overview
+
+  - Get Comparable Products
+
+  - Autocomplete Product Search
+
+  - Classify Grocery Product
+
+  - Map Ingredients to Grocery Products
+
+- **Menu Items** allows users to get suitable cuisines on the restaurant menus
+  - Get Menu Item Information
+
+  - Autocomplete Menu Item Search
+
+- **Meal Planning**
+  - CRUD of Meal Plans, Meal Plan Templates, Shopping List
+
+  - Search Custom Foods
+
+  - Connect user of the developer's app to the same user using the API
+
+- **Wine** classifies wines and provides functionalities like dish pairing for wine.
+
+- **Misc** provides some auxiliary services other than CRUDs, such as global search(instead of single-table search) and detect food in text(NLP-based feature)
+
+- **Guides** provided to explain to the developers how to use the API in detail
+
+- **Widgets** provided to accelerate client development
+
+- Create Recipe Card
+
+- Get Recipe Card
+
+This is a REST API.
+
+1. It's resource oriented, for example: [https://api.spoonacular.com/recipes/{id}/information](https://api.spoonacular.com/recipes/{id}/information), every recipe has a unique url.
+2. It strictly follows HTTP semantics.
+   1. For querying, the url uses `GET` [https://spoonacular.com/food-api/docs\#Get-Recipe-Information](https://spoonacular.com/food-api/docs#Get-Recipe-Information)
+   2. For deleting, the url uses `DELETE` [https://spoonacular.com/food-api/docs\#Clear-Meal-Plan-Day](https://spoonacular.com/food-api/docs#Clear-Meal-Plan-Day)
+   3. For creating, the url uses `POST` [https://spoonacular.com/food-api/docs\#Add-to-Meal-Plan](https://spoonacular.com/food-api/docs#Add-to-Meal-Plan)
+3. Its response is in JSON format.
+
+An example client using this API is Carbmanager ([https://spoonacular.com/food-api/apps](https://spoonacular.com/food-api/apps)), which aims to promote a low carb lifestyle. It gets information about the nutrition composition of food and shows it to their users, helping users take in healthier meals.
 
 # Use of AI
 
----
-
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
----
-
+[dbdiagram.io](http://dbdiagram.io) was used to create the ER graph, Gemini helped with the unfamiliar grammar of the DBML.
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+
+|                  Task                   |               Student               | Estimated time |
+| :-------------------------------------: | :---------------------------------: | :------------: |
+|           Idea Communication            | Anqi Zhou, Junxuan Ling, Tianyi Liu |       3h       |
+|           ER-Diagram Drawing            | Anqi Zhou, Junxuan Ling, Tianyi Liu |       2h       |
+|        API Overview Doc Section         | Anqi Zhou, Junxuan Ling, Tianyi Liu |       3h       |
+| Main Concepts and Relations Doc Section |             Tianyi Liu              |       2h       |
+|        API Consumers Doc Section        |            Junxuan Ling             |       2h       |
+|        Related Work Doc Section         |              Anqi Zhou              |       2h       |
