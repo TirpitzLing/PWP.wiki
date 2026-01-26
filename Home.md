@@ -1,11 +1,10 @@
 |**Programmable Web Project** <br/>   *Spring 2026*||
-|:--------------------------------------: |:----                      
-|**Project title** |     |                       
-|Author 1 name|          |                 
-|Author 2 name|          |                
-|Author 3 name|          |                   
-|Author 4 name|          |                               
+|:--------------------------------------: |:----                      |
+|**Project title** | Daily Bowl Management System |
+|Author 1 name| Tianyi Liu |
+|Author 2 name| Anqi Zhou |
+|Author 3 name| Junxuan Ling |
 |Evaluation mode |       |
-|API repo|               |
+|API repo| https://github.com/TirpitzLing/PWP |
 |Client Repo|            |
-|Auxiliary service repo| |                
+|Auxiliary service repo| |
