@@ -36,14 +36,14 @@ The entities and the relations between them are illustrated as below:
 
 The DBMS is a service designed for users to manage their recipe and daily diet. It allows users to create their own recipes, update their allergies and preferences.
 
-How to use: Users can send POST requests to /recipes to submit new dish ideas. The body of these requests includes the recipe title, procedure, cooking_method, servings, cuisine, and ingredient references. The client also utilizes GET requests to /recipes to fetch and display all recipes created. When the client updates profile to set own allergies, the client sends PUT request to /users/{id}/allergies; When the client wants to set preferred ingredients, which sends POST requests to /users/{id}/preferences/ingredirents/{id}.
+How to use: Users can send requests to submit new recipes. The body of these requests includes the recipe title, procedure, cooking_method, servings, cuisine, and ingredient references. The client also utilizes requests to fetch and display all recipes created. The client sends requests to update the profile to set allergies; the same action required when the client wants to set preferred ingredients.
 
 **Auxiliary Service**
 
 Nutrition Report Generator  
 This is a background service that automatically generates a downloadable PDF report summarizing the nutritional value of a user's meal plan.
 
-How to use: The service sends a GET request to /users/{id}/meal-plans to retrieve the list of recipes planned for the selected range. It queries all ingredients in the recipes and makes GET requests to /ingredients/{id}/calories, /ingredients/{id}/carbs, /ingredients/{id}/protein, and /ingredients/{id}/fat to pull nutrition data. It calculates the total intake, and generates a PDF file.
+How to use: The service sends a request to retrieve the list of recipes planned for the selected range. It queries all ingredients in the recipes and makes requests to pull nutrition data(calories, carbs, protein, fat). It calculates the total intake, and generates a PDF file. 
 
 ## Related work
 
