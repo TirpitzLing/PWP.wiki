@@ -38,9 +38,8 @@ The DBMS is a service designed for users to manage their recipe and daily diet. 
 
 How to use: Users can send requests to submit new recipes. The body of these requests includes the recipe title, procedure, cooking_method, servings, cuisine, and ingredient references. The client also utilizes requests to fetch and display all recipes created. The client sends requests to update the profile to set allergies; the same action required when the client wants to set preferred ingredients.
 
-**Auxiliary Service**
+**Auxiliary Service**: Nutrition Report Generator
 
-Nutrition Report Generator  
 This is a background service that automatically generates a downloadable PDF report summarizing the nutritional value of a user's meal plan.
 
 How to use: The service sends a request to retrieve the list of recipes planned for the selected range. It queries all ingredients in the recipes and makes requests to pull nutrition data(calories, carbs, protein, fat). It calculates the total intake, and generates a PDF file. 
