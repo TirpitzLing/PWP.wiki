@@ -2,11 +2,11 @@
 
 ## Overview
 
-As international students, we are often eager to eat "hometown" dishes that are affordable and delicious, and we struggle to figure out what to eat everyday. We are not satisfied with the current situation, and we are not skilled in cooking, so we decided to create the Daily Bowl Management System (DBMS) to improve this. We would like to provide a service for users who want to improve their cooking skills, document their personal recipe collections, and manage their dietary habits efficiently.
+Many people, especially international students living abroad, are eager to eat "hometown" dishes that are affordable and delicious, and struggle to figure out what to eat everyday. At the same time, home cooking skills and recipe management are often limited. The Daily Bowl Management System (DBMS) was created to improve this. The system provides a service for users who want to improve their cooking skills, manage their personal recipes and their dietary data efficiently.
 
-The DBMS API manages the database of recipes, user profiles, and nutritional information. It exposes the interface that allows different types of client to create, and modify cooking data in proper transparency.
+The DBMS API is responsible for storing and managing recipes, user profiles, and nutritional information. It exposes the interface that allows different types of client to create, view and modify cooking-related data in proper transparency.
 
-This API should exist as a part of an online personal diet or lifestyle management system. For example, both an app aimed at helping people get a healthier lifestyle and an app focused on the recording and sharing of personal recipes could make use of this API.
+This API is intended to function as a part of an online personal diet or lifestyle management system. For example, a health-aimed app focused on helping people get a healthier lifestyle or a recipe sharing platform focused on the sharing of personal recipes could rely on this DBMS API handling recipe data, nutritional information.
 
 ## Main concepts and relations
 
