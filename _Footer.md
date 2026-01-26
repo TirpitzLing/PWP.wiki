@@ -1,3 +1,1 @@
-test
-# title 1
-## title 2
+Welcome to the DBMS(Daily Bowl Management System) wiki
