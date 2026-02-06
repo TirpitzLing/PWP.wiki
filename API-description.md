@@ -124,11 +124,16 @@ It strictly follows HTTP semantics.
 The response is in JSON-format, supported by detailed examples. Although the documentation does not mention the status code, our validation on their [online testing site](https://www.postman.com/spoonacular-api) indicates their compliance with RESTful conventions. 
 
 1. Trying to use the API without an API key results in a `401 unauthorized`. 
-   <img src="uploads/image-20260206141424357.png" alt="image-20260206141424357" style="zoom: 25%;" />
+
+   <img src="uploads/image-20260206141424357.png" width="60%">
+
 2. The use of the key and a proper param leads to a `200 OK`. 
-   <img src="uploads/image-20260206141904408.png" alt="image-20260206141904408" style="zoom: 25%;" />
+
+   <img src="uploads/image-20260206141904408.png" width="60%">
+
 3. An impossible id results in a `404 Not Found`.
-   <img src="uploads/image-20260206142154107.png" alt="image-20260206142154107" style="zoom: 25%;" />
+
+   <img src="uploads/image-20260206142154107.png" width="60%">
 
 #### Statelessness?
 
