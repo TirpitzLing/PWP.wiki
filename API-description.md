@@ -48,13 +48,12 @@ How to use: The service sends a request to retrieve the list of recipes planned 
 
 A similar API is Spoonacular: [https://spoonacular.com/food-api/docs](https://spoonacular.com/food-api/docs) .
 
+### Functionality
+
 The functionality provided by the API includes:
 
 - **Recipes**
-  - CRUD of recipes
-  - Get other recipes
-    - Get Similar Recipes given a recipe
-    - Get Random Recipes
+  - Get recipes with different params
   - Autocomplete Recipe Search
   - Get Analyzed Recipe Instructions
   - Extract Recipe from Website
@@ -65,7 +64,7 @@ The functionality provided by the API includes:
     - Classify Cuisine
     - Analyze a Recipe Search Query
 - **Ingredients**
-  - CRUD of ingredients
+  - Get ingredients
   - Amount
     - Compute Ingredient Amount
     - Convert Amounts
@@ -74,7 +73,7 @@ The functionality provided by the API includes:
   - Autocomplete Ingredient Search
   - Get Ingredient Substitutes (by ID)
 - **Products**
-  - CRUD of products
+  - Get products
   - Grocery Products Overview
   - Get Comparable Products
   - Autocomplete Product Search
@@ -84,26 +83,66 @@ The functionality provided by the API includes:
   - Get Menu Item Information
   - Autocomplete Menu Item Search
 - **Meal Planning**
-  - CRUD of Meal Plans, Meal Plan Templates, Shopping List
-  - Search Custom Foods
+  - Meal plan
+    - Get meal plan, clear meal plan, generate meal plan
+    - Add recipes/products to and delete recipes/products from meal plans
+  
+  - Add, get and delete Meal Plan Templates
+  - Shopping List
+    - Get Shopping List
+    - Add, get and delete items in Shopping List
+    - Generate shopping list based on meal plan of a given period
+  
   - Connect user of the developer's app to the same user using the API
+  
 - **Wine** classifies wines and provides functionalities like dish pairing for wine.
-- **Misc** provides some auxiliary services other than CRUDs, such as global search(instead of single-table search) and detect food in text(NLP-based feature)
+- **Misc** provides some auxiliary services other than queries, such as global search(instead of single-table search) and detect food in text(NLP-based feature)
 - **Guides** provided to explain to the developers how to use the API in detail
 - **Widgets** provided to accelerate client development
 - Create Recipe Card
 - Get Recipe Card
 
-This is a REST API.
+### RESTful API or not
 
-1. It's resource oriented, for example: [https://api.spoonacular.com/recipes/{id}/information](https://api.spoonacular.com/recipes/{id}/information), every recipe has a unique url.
-2. It strictly follows HTTP semantics.
-   1. For querying, the url uses `GET` [https://spoonacular.com/food-api/docs\#Get-Recipe-Information](https://spoonacular.com/food-api/docs#Get-Recipe-Information)
-   2. For deleting, the url uses `DELETE` [https://spoonacular.com/food-api/docs\#Clear-Meal-Plan-Day](https://spoonacular.com/food-api/docs#Clear-Meal-Plan-Day)
-   3. For creating, the url uses `POST` [https://spoonacular.com/food-api/docs\#Add-to-Meal-Plan](https://spoonacular.com/food-api/docs#Add-to-Meal-Plan)
-3. Its response is in JSON format.
+This is not a pure REST API.
 
-An example client using this API is Carbmanager ([https://spoonacular.com/food-api/apps](https://spoonacular.com/food-api/apps)), which aims to promote a low carb lifestyle. It gets information about the nutrition composition of food and shows it to their users, helping users take in healthier meals.
+#### Resource oriented?
+
+It's mostly resource oriented. When it comes to reading the content of a recipe, every recipe has a unique url and the url contains nouns only.: [https://api.spoonacular.com/recipes/{id}/information](https://api.spoonacular.com/recipes/{id}/information). 
+
+However, in urls such as **Search recipes**, it contains verbs. An example would be https://api.spoonacular.com/recipes/complexSearch?query=pasta&maxFat=25&number=2. A strict RESTful url providing the same functionality shoule be https://api.spoonacular.com/recipes?query=pasta&maxFat=25&number=2.
+
+#### HTTP semantics?
+
+It strictly follows HTTP semantics.
+
+1. For querying, the API uses `GET`, e.g. [https://spoonacular.com/food-api/docs\#Get-Recipe-Information](https://spoonacular.com/food-api/docs#Get-Recipe-Information)
+2. For deleting, the API uses `DELETE`, e.g. [https://spoonacular.com/food-api/docs\#Clear-Meal-Plan-Day](https://spoonacular.com/food-api/docs#Clear-Meal-Plan-Day)
+3. For creating, the API uses `POST`, e.g. [https://spoonacular.com/food-api/docs\#Add-to-Meal-Plan](https://spoonacular.com/food-api/docs#Add-to-Meal-Plan)
+4. The `PUT` method is not implemented because resources such as recipes and products are provided as read-only. For the shopping list, the API treats modifications as record additions and deletions rather than resource updates. Therefore, the **update** of the shopping list is implemented using `POST`(add) and `DELETE`.
+
+The response is in JSON-format, supported by detailed examples. Although the documentation does not mention the status code, our validation on their [online testing site](https://www.postman.com/spoonacular-api) indicates their compliance with RESTful conventions. 
+
+1. Trying to use the API without an API key results in a `401 unauthorized`. 
+
+   ![image-20260206141424357](uploads/image-20260206141424357.png)
+
+2. The use of the key and a proper param leads to a `200 OK`. 
+   ![image-20260206141904408](uploads/image-20260206141904408.png)
+
+3. An impossible id results in a `404 Not Found`.
+   ![image-20260206142154107](uploads/image-20260206142154107.png)
+
+#### Statelessness?
+
+After a successful request, another one without an API key still results in a `401 unauthorized`, indicating statelessness.
+
+### Example client
+
+An example client using this API is [Carbmanager](https://spoonacular.com/food-api/apps), which aims to promote a low carb lifestyle. 
+
+- It utilizes the nutrition composition of food and recipes that Spoonacular provides to support their low-carb food planner. It also uses meal-planning and shopping list features from the API.
+- It offers more than only reading recipes from Spoonacular. It also supports custom food and recipes. Moreover, it includes features such as water-drinking reminder, daily step measurement and social support, all to help users build a healthier lifestyle.
 
 # Use of AI
 
