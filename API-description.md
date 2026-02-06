@@ -125,13 +125,13 @@ The response is in JSON-format, supported by detailed examples. Although the doc
 
 1. Trying to use the API without an API key results in a `401 unauthorized`. 
 
-   ![image-20260206141424357](uploads/image-20260206141424357.png)
+   <img src="uploads/image-20260206141424357.png" alt="image-20260206141424357" style="zoom:50%;" />
 
 2. The use of the key and a proper param leads to a `200 OK`. 
-   ![image-20260206141904408](uploads/image-20260206141904408.png)
+   <img src="uploads/image-20260206141904408.png" alt="image-20260206141904408" style="zoom:50%;" />
 
 3. An impossible id results in a `404 Not Found`.
-   ![image-20260206142154107](uploads/image-20260206142154107.png)
+   <img src="uploads/image-20260206142154107.png" alt="image-20260206142154107" style="zoom:50%;" />
 
 #### Statelessness?
 
