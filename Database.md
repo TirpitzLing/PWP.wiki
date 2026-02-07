@@ -135,8 +135,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 # Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Refine DB structure based on the feedback|All|2h|
+|Develop script to generate `.db` based on the model design|Junxuan Ling|1h|
+|Develop script to populate the database|Junxuan Ling|2h|
+|Database design table|Tianyi Liu|2h|
+|Readme.md|Anqi Zhou|2h|
