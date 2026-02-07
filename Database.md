@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing this section. More detailed e
 
 # Database design and implementation
 
-## Database design
+## Database design test
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
