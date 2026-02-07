@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing this section. More detailed e
 
 # Database design and implementation
 
-## Database design test
+## Database design
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -79,14 +79,75 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *The table can have the following structure*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+#### Database Models
+
+##### Model: Users
+
+Description: Represents registered users in the system, storing authentication details, diet preferences, and allergy information.
+
+| **Name**       | **Type** | **Restrictions** | **Description**                           | **Characteristics**                                          | **Relations** |
+| -------------- | -------- | ---------------- | ----------------------------------------- | ------------------------------------------------------------ | ------------- |
+| id         | INTEGER  | -                | Unique identifier for the user.           | Primary Key, Auto-increment                                  | -             |
+| username   | TEXT     | Max 64 chars     | The display name of the user.             | Unique, Not Null                                         | -             |
+| pwd        | TEXT     | Max 128 chars    | The hashed password.                      | Not Null                                                     | -             |
+| email      | TEXT     | Max 128 chars    | The user's contact email.                 | Unique, Not Null                                         | -             |
+| created_at | DATETIME | -                | The timestamp when the user registered.   | TBD                                                         | -             |
+
+##### Model: Ingredients
+
+Description: Represents individual food items and their nutritional values per unit.
+
+| **Name** | **Type** | **Restrictions** | **Description**                         | **Characteristics**         | **Relations** |
+| -------- | -------- | ---------------- | --------------------------------------- | --------------------------- | ------------- |
+| id       | INTEGER  | -                | Unique identifier for the ingredient.   | Primary Key, Auto-increment | -             |
+| name     | TEXT     | Max 64 chars     | The name of the ingredient.             | Not Null                    | -             |
+| img_url  | TEXT     | Max 255 chars    | URL link to an image of the ingredient. | Nullable                    | -             |
+| calories | REAL     | -                | Energy content.                         | Nullable                    | -             |
+| carbs    | REAL     | -                | Carbohydrate content.                   | Nullable                    | -             |
+| protein  | REAL     | -                | Protein content.                        | Nullable                    | -             |
+| fat      | REAL     | -                | Fat content.                            | Nullable                    | -             |
+
+##### Model: Recipes
+
+Description: Represents cooking instructions created by users.
+
+| **Name**        | **Type** | **Restrictions** | **Description**                            | **Characteristics**         | **Relations**         |
+| --------------- | -------- | ---------------- | ------------------------------------------ | --------------------------- | --------------------- |
+| id              | INTEGER  | -                | Unique identifier for the recipe.          | Primary Key, Auto-increment | -                     |
+| title           | TEXT     | Max 128 chars    | The name of the dish.                      | Not Null                    | -                     |
+| procedure       | TEXT     | -                | Full text of cooking instructions.         | Nullable                    | -                     |
+| created_at      | DATETIME | -                | The timestamp when the recipe was created. | TBD                         | -                     |
+| servings        | INTEGER  | -                | The number of people the recipe serves.    | Nullable                    | -                     |
+| cuisine_type    | TEXT     | Max 64 chars     | The style or origin of the food.           | Nullable                    | -                     |
+| created_by      | INTEGER  | -                | The ID of the user who created the recipe. | Foreign Key                 | References `users.id` |
+| cooking_methods | TEXT     | TBD              | The cooking method of this recipe.         | TBD                         | -                     |
+
+##### Model: Recipe Ingredients
+
+Description: A junction table that links Recipes and Ingredients, defining the quantity of each ingredient used in a specific recipe.
+
+| **Name**      | **Type** | **Restrictions** | **Description**                            | **Characteristics**                | **Relations**               |
+| ------------- | -------- | ---------------- | ------------------------------------------ | ---------------------------------- | --------------------------- |
+| recipe_id     | INTEGER  | -                | The recipe being defined.                  | Composite Primary Key, Foreign Key | References `recipes.id`     |
+| ingredient_id | INTEGER  | -                | The ingredient used in the recipe.         | Composite Primary Key, Foreign Key | References `ingredients.id` |
+| amount        | REAL     | -                | The quantity of the ingredient.            | Nullable                           | -                           |
+| unit          | TEXT     | Max 16 chars     | The unit of measurement (e.g., 'g', 'ml'). | Nullable                           | -                           |
+
+##### Model: Save
+
+Description: A join table representing recipes that have been bookmarked or saved by users.
+
+| **Name**   | **Type** | **Restrictions** | **Description**                              | **Characteristics**                | **Relations**           |
+| ---------- | -------- | ---------------- | -------------------------------------------- | ---------------------------------- | ----------------------- |
+| user_id    | INTEGER  | -                | The user who saved the recipe.               | Composite Primary Key, Foreign Key | References `users.id`   |
+| recipe_id  | INTEGER  | -                | The recipe that was saved.                   | Composite Primary Key, Foreign Key | References `recipes.id` |
+| created_at | DATETIME | -                | The timestamp when the save action occurred. | -                                  | -                       |
+
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
+
+![ER-diagram](uploads/ER-diagram-v2.png)
 
 ---
 
