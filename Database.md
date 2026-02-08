@@ -91,7 +91,8 @@ Description: Represents registered users in the system, storing authentication d
 | username   | TEXT     | Max 64 chars     | The display name of the user.             | Unique, Not Null                                         | -             |
 | pwd        | TEXT     | Max 128 chars    | The hashed password.                      | Not Null                                                     | -             |
 | email      | TEXT     | Max 128 chars    | The user's contact email.                 | Unique, Not Null                                         | -             |
-| created_at | DATETIME | -                | The timestamp when the user registered.   | TBD                                                         | -             |
+| created_at | DATETIME | -                | The timestamp when the user registered.   | Nullable                                                 | -             |
+| allergies | TEXT | - | A text string listing specific allergies. | Nullable | - |
 
 ##### Model: Ingredients
 
@@ -115,12 +116,12 @@ Description: Represents cooking instructions created by users.
 | --------------- | -------- | ---------------- | ------------------------------------------ | --------------------------- | --------------------- |
 | id              | INTEGER  | -                | Unique identifier for the recipe.          | Primary Key, Auto-increment | -                     |
 | title           | TEXT     | Max 128 chars    | The name of the dish.                      | Not Null                    | -                     |
-| procedure       | TEXT     | -                | Full text of cooking instructions.         | Nullable                    | -                     |
-| created_at      | DATETIME | -                | The timestamp when the recipe was created. | TBD                         | -                     |
+| procedure       | TEXT     | -                | Full text/steps of cooking instructions.   | Nullable                    | -                     |
+| created_at      | DATETIME | -                | The timestamp when the recipe was created. | Nullable                    | -                     |
 | servings        | INTEGER  | -                | The number of people the recipe serves.    | Nullable                    | -                     |
 | cuisine_type    | TEXT     | Max 64 chars     | The style or origin of the food.           | Nullable                    | -                     |
-| created_by      | INTEGER  | -                | The ID of the user who created the recipe. | Foreign Key                 | References `users.id` |
-| cooking_methods | TEXT     | TBD              | The cooking method of this recipe.         | TBD                         | -                     |
+| created_by      | INTEGER  | -                | The ID of the user who created the recipe. | Foreign Key, Not Null       | References `users.id` |
+| cooking_methods | TEXT     | -                | The cooking method of this recipe.         | Nullable                    | -                     |
 
 ##### Model: Recipe Ingredients
 
