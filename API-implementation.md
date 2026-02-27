@@ -54,10 +54,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|  Resource name               | Resource url                                        | Resource description                              | Supported Methods       | Implemented |
+|:---------------------------:|:--------------------------------------------------:|:------------------------------------------------:|:----------------------:|:-----------:|
+| RecipeCollection            | /api/recipes/                                      | List all recipes or create a new recipe          | GET, POST              |           |
+| RecipeItem                  | /api/recipes/<recipe:recipe>/                      | Retrieve, update, or delete a specific recipe   | GET, PUT, DELETE       |           |
+| RecipeIngredientCollection  | /api/recipes/<recipe:recipe>/ingredients/         | List or add ingredients for a specific recipe   | GET, POST              |           |
+| RecipeIngredientItem        | /api/recipes/<recipe:recipe>/ingredients/<ingredient:ingredient>/ | Delete a specific ingredient from a recipe      | DELETE                 |           |
+| SaveCollection              | /api/users/<user:user>/saves/                      | List or save recipes for a specific user        | GET, POST              |           |
+| SaveItem                    | /api/users/<user:user>/saves/<recipe:recipe>/      | Remove a saved recipe for a specific user       | DELETE                 |           |
 
 ---
 
