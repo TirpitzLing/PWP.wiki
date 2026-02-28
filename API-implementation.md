@@ -54,14 +54,20 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name               | Resource url                                        | Resource description                              | Supported Methods       | Implemented |
-|:---------------------------:|:--------------------------------------------------:|:------------------------------------------------:|:----------------------:|:-----------:|
-| RecipeCollection            | /api/recipes/                                      | List all recipes or create a new recipe          | GET, POST              |           |
-| RecipeItem                  | /api/recipes/<recipe:recipe>/                      | Retrieve, update, or delete a specific recipe   | GET, PUT, DELETE       |           |
-| RecipeIngredientCollection  | /api/recipes/<recipe:recipe>/ingredients/         | List or add ingredients for a specific recipe   | GET, POST              |           |
-| RecipeIngredientItem        | /api/recipes/<recipe:recipe>/ingredients/<ingredient:ingredient>/ | Delete a specific ingredient from a recipe      | DELETE                 |           |
-| SaveCollection              | /api/users/<user:user>/saves/                      | List or save recipes for a specific user        | GET, POST              |           |
-| SaveItem                    | /api/users/<user:user>/saves/<recipe:recipe>/      | Remove a saved recipe for a specific user       | DELETE                 |           |
+| Resource name              | Resource url                                            | Resource description                                         | Supported Methods      | Implemented |
+| -------------------------- | ------------------------------------------------------- | ------------------------------------------------------------ | ---------------------- | ----------- |
+| RecipeCollection           | `/api/recipes/`                                         | List all recipes or create a new recipe                      | `GET`, `POST`          |             |
+| RecipeItem                 | `/api/recipes/{id}/`                                    | Retrieve, update, or delete a specific recipe                | `GET`, `PUT`, `DELETE` |             |
+| RecipeIngredientCollection | `/api/recipes/{recipe_id}/ingredients/`                 | List or add ingredients for a specific recipe                | `GET`, `POST`          |             |
+| RecipeIngredientItem       | `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/` | Update amount/unit, or remove a specific ingredient          | `PUT`, `DELETE`        |             |
+| SaveCollection             | `/api/users/{user_id}/saves/`                           | List or save recipes for a specific user                     | `GET`, `POST`          |             |
+| SaveItem                   | `/api/users/{user_id}/saves/{recipe_id}/`               | Remove a saved recipe for a specific user                    | `DELETE`               |             |
+| IngredientCollection       | `/api/ingredients/`                                     | List all available ingredients (used for frontend searching) | `GET`, `POST`          |             |
+| IngredientItem             | `/api/ingredients/{id}/`                                | Retrieve specific ingredient details (nutrition, allergy)    | `GET`, `PUT`           |             |
+| UserCollection             | `/api/users/`                                           | Register a new user or list users                            | `GET`, `POST`          |             |
+| UserItem                   | `/api/users/{id}/`                                      | Retrieve or update user profile (e.g., update allergies)     | `GET`, `PUT`, `DELETE` |             |
+| UserRecipeCollection       | `/api/users/{user_id}/recipes/`                         | List recipes created by a specific user                      | `GET`                  |             |
+| RecipeNutrition            | `/api/recipes/{id}/nutrition/`                          | Calculate total calories, carbs, etc., from ingredients      | `GET`                  |             |
 
 ---
 
@@ -248,11 +254,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-
+| **Task** | **Student** | **Estimated time** |     |
+| :------: | :---------: | :----------------: | --- |
+|          |             |                    |     |
+|          |             |                    |     |
+|          |             |                    |     |
+|          |             |                    |     |
 
