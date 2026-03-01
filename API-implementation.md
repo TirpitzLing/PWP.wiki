@@ -161,7 +161,33 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: 
+##### Addressability
+Every conceptual entity or collection in the API is exposed as a unique, addressable resource via a specific and clear URI. Through the routing design in api.py, the resource hierarchy is very well-defined.
+
+**Examples**: Retrieving the collection of all recipes is done via `/api/recipes/`, while precisely locating (or modifying) a specific recipe uses the independent path `/api/recipes/{recipe_id}/`. For nested associated resources, such as a specific ingredient within a specific recipe, there is also a uniquely addressable path: `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/`.
+
+##### Uniform Interface
+
+The API consistently uses standard HTTP methods and JSON-based data formats across all resources to perform CRUD (Create, Read, Update, Delete) operations, and it returns standard HTTP status codes.
+
+- **GET (Read)**: Used for safe, idempotent retrieval of resources. For example, `GET /api/ingredients/` fetches a paginated list of ingredients, and `GET /api/recipes/1/nutrition/` calculates and retrieves the total nutritional values for that recipe.
+- **POST (Create)**: Used to add new resources to a collection. For example, `POST /api/users/` registers a new user, and `POST /api/users/1/saves/` adds a recipe to a user's collection of saved recipes.
+- **PUT (Update)**: Used to update the details of an existing resource. For example, `PUT /api/users/1/` accepts a JSON payload with new password or allergy information to update a user's profile, returning a `204 No Content` upon success.
+- **DELETE (Delete)**: Used to remove resources. For example, `DELETE /api/recipes/1/ingredients/2/` removes a specific ingredient from a recipe.
+- **Standard Status Codes**: The code utilizes comprehensive error handling, such as returning `400 Bad Request` for missing parameters, `409 Conflict` when attempting to create duplicate data, and `415 Unsupported Media Type` for non-JSON payloads, ensuring interface consistency and predictability.
+
+##### Statelessness
+
+The API does not rely on any server-side sessions or cookies to maintain client state. Every single request must be independent and contain all the information necessary for the server to verify and process it.
+
+**Example**: In `auth.py` implementation, a custom API Key authentication mechanism is used. For any operation protected by the `@api_key_required` decorator (such as updating a recipe or viewing personal saves), the client must include a valid `dbms-api-key` in the HTTP request headers. The server independently hashes and verifies this token upon receiving each request and forgets it immediately after processing, without maintaining any connection state.
+
+##### Connectedness 
+
+While the system does not implement a fully hypermedia-driven API (HATEOAS), the code fully embraces the connectedness principle during the "resource creation" phase to guide the client's state transitions.
+
+**Example**: When a client successfully creates a new resource via a `POST` request (e.g., in `RecipeCollection` or `UserCollection`), the server not only returns a `201 Created` status but also utilizes Flask's `url_for()` to dynamically generate the exact URI of the new resource. This URI is returned in the `Location` field of the HTTP response header (e.g., `Location: /api/recipes/4/`). This allows the client to directly access or further interact with the newly created resource via that link without needing to construct the URL manually.
 
 ---
 
