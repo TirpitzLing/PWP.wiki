@@ -216,7 +216,15 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters centralize lookup and validation, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during routing, which slightly reduces transparency.
+
+## Use of URL Parameters
+
+| URL Parameter | Converter Used | Property / Reason |
+|---|---|---|
+| `<recipe:recipe>` | Yes – `RecipeConverter` | Converts URL value into a `Recipe` object using `Recipe.id` primary key. Used wherever a specific recipe resource is required. |
+| `<user:user>` | Yes – `UserConverter` | Converts identifier into a `User` object using `User.id`, ensuring the user exists before request handling. |
+| `<ingredient:ingredient>` | Yes – `IngredientConverter` | Converts identifier into an `Ingredient` object using `Ingredient.id` for ingredient-specific operations. |
 
 ---
 
