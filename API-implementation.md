@@ -20,7 +20,6 @@ Our implemented resources are listed as below.
 | RecipeNutrition            | `/api/recipes/{id}/nutrition/`                          | Calculate total calories, carbs, etc., from ingredients      | `GET`                  | yes         |
 
 ## 1.2 Basic implementation
----
 
 ### 1.2.1 RESTful API testing
 
@@ -29,16 +28,16 @@ During the initial phase of functional testing, I started with a test skeleton p
 1. URL Converter Interception Logic (404 vs. 204 Error)
   When testing the deletion of a non-existent saved recipe, I expected the API to return a 204 No Content (if the save doesn't exist, do nothing and return success). However, the test kept failing with assert 404 == 204. By analyzing the test logs, I realized that passing a fake recipe ID (e.g., 99) caused the custom RecipeConverter to intercept the request at the routing level and throw a 404 Not Found before the request ever reached the view logic. I fixed the test by passing a real recipe ID (e.g., 3) that the user simply hadn't saved yet. This successfully bypassed the converter's interception and perfectly validated the deep if not existing: fallback logic in the endpoint.
 
-1. Authentication Header Pollution (401 vs. 403 Error)
+2. Authentication Header Pollution (401 vs. 403 Error)
   When testing authorization boundaries (e.g., using User 2's API key to modify User 1's recipe, expecting a 403 Forbidden), the API unexpectedly returned a 401 Unauthorized. The functional tests helped me pinpoint a critical bug in our custom test client (AuthHeaderClient). By using headers.extend() to inject the secondary test key, Flask did not overwrite the original default key but concatenated them instead (e.g., "dbms-api-key": "key1, key2"), causing the server to reject the malformed token entirely. Fixing this deepened our understanding of HTTP header management and test environment isolation.
 
-1. Database Integrity Constraints and Exception Handling (500 Server Error to 409 Conflict)
+3. Database Integrity Constraints and Exception Handling (500 Server Error to 409 Conflict)
   While testing user profile updates (PUT /api/users/{id}/), the test cases exposed a NOT NULL constraint failed crash when the created_at field was omitted. More importantly, attempting to change a username to one that was already taken triggered an unhandled SQLAlchemy IntegrityError, resulting in a 500 Internal Server Error. This boundary testing prompted me to implement a try...except IntegrityError block in the view function to safely rollback the database (db.session.rollback()) and gracefully return a standard 409 Conflict response.
 
-1. Serialization and Assertion Mismatches (KeyError)
+4. Serialization and Assertion Mismatches (KeyError)
   After testing the POST method for saving a recipe, my initial test tried to assert that the returned JSON contained the recipe's title, which immediately triggered a KeyError: 'title'. This made me realize that the Save model's serialize() method was designed to return only the foreign key relationships (recipe_id and user_id) rather than joining the full recipe details. This finding helped me correct the test assertions and better align the data contract expectations between the API and the client.
 
-**Test Coverage Report:**
+### 1.2.2 Test Coverage Report:
 
 ![Test Coverage Report](./uploads/image-20260302175449574.png)
 
