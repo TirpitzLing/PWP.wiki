@@ -25,8 +25,8 @@ Our implemented resources are listed as below.
 
 1. [x] The source code for the RESTful API 
 2. [x] The external libraries that you have used
-3. [ ] We recommend to include a set of scripts to setup and run your server
-4. [ ] A database file or the necessary files and scripts to automatically populate your database.
+3. [x] We recommend to include a set of scripts to setup and run your server
+4. [x] A database file or the necessary files and scripts to automatically populate your database.
 5. [ ] A [README.md](app://obsidian.md/documents/README.md) file containing:
     - Dependencies (external libraries)
     - How to setup the framework.
@@ -41,25 +41,21 @@ _Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) 
 
 ---
 
-✏ *You do not need to write anything in this section, just complete the implementation.*
-
----
-
 ### RESTful API testing
 
 💻     **TODO: SOFTWARE TO DELIVER IN THIS SECTION**
 
 **The code repository must contain:**
 
-1. The code to test your RESTful API (Functional test)
-    - The code of the test MUST be commented indicating what you are going to test in each test case.
-    - The test must include values that force error messages
-2. The external libraries that you have used
-3. We recommend to include a set of scripts to execute your tests.
-4. A database file or the necessary files and scripts to automatically populate your database.
-5. A [README.md](app://obsidian.md/documents/README.md) file containing:
-    - Dependencies (external libraries)
-    - Instructions on how to run the different tests for your application.
+1. [x] The code to test your RESTful API (Functional test)
+    - [x] The code of the test MUST be commented indicating what you are going to test in each test case.
+    - [x] The test must include values that force error messages
+2. [x] The external libraries that you have used
+3. [x] We recommend to include a set of scripts to execute your tests.
+4. [x] A database file or the necessary files and scripts to automatically populate your database.
+5. [ ] A [README.md](app://obsidian.md/documents/README.md) file containing:
+    - [ ] Dependencies (external libraries)
+    - [ ] Instructions on how to run the different tests for your application.
 
 Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
 
@@ -74,12 +70,6 @@ In this section it is your responsibility that your API handles requests correct
 ---
 
 ## REST conformance
-
-📑  **Content that must be included in the section**
-
-Explain briefly how your API meets REST principles. Focus specially in presenting the 4 principles: **Addressability, Uniform interface, Statelessness and Connectedness**. Provide examples (e.g. how does each HTTP method work in your API).
-
----
 
 ##### Addressability
 
@@ -113,13 +103,7 @@ While the system does not implement a fully hypermedia-driven API (HATEOAS), the
 
 ## Extras
 
-📑  **Details on extra features**
-
 ### URL Converters
-
-📑  **Fill this section if you used URL converters**
-
----
 
 URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters centralize lookup and validation, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during routing, which slightly reduces transparency.
 
@@ -145,11 +129,51 @@ URL converters are used to automatically transform URL parameters into database 
 
 ### Caching
 
-📑  **Fill this section if you implemented server side caching**
+Caching is done as introduced in the material.
 
----
+The caching decisions for all the GET methods and the cache invalidation strategy is explained as below.
+  
+#### Caching decisions
 
-✏ *Write your text here*
+The caching strategy is to cache data which is frequently read and does not change frequently. It improves performance by reducing the number of database queries. A `timeout=None` is used, meaning the cache does not expire automatically and is invalidated by specific events.
+
+**cached:**
+
+- `GET /api/recipes/` (RecipeCollection)
+	- Cached with `query_string=True`.
+	- Justification: The list of recipes is a primary entry point and is read frequently. Caching improves performance. `query_string=True` is used to differentiate between pages of results (`limit &offset`).
+- `GET /api/recipes/<recipe>/` (RecipeItem)
+	- Cached.
+	- Justification: Individual recipe details are read frequently. The data is static until the recipe is updated.
+- `GET /api/recipes/<recipe>/nutrition/` (RecipeNutrition)
+	- Cached.
+	- Justification: Calculating nutritional information involves iterating through ingredients and performing calculations, making it expensive. Since the nutrition for a recipe only changes when the ingredients change, caching the result is effective.
+- `GET /api/ingredients/` (IngredientCollection)
+	- Cached with `query_string=True`.
+	- Justification: Ingredients are foundational data. They are read frequently and the collection is paginated.
+- `GET /api/ingredients/<ingredient>/` (IngredientItem)
+	- Cached.
+	- Justification: Individual ingredient details are static and read often.
+- `GET /api/recipes/<recipe>/ingredients/` (RecipeIngredientCollection)
+	- Cached.
+	- Justification: The list of ingredients for a recipe is requested every time the recipe's detail is read. The data only changes when the recipe is modified.
+**not cached:**
+
+- `GET /api/users/` (UserCollection)
+	- Justification: User registration can be frequent. A list of all users is also sensitive information.
+- `GET /api/users/<user>/` (UserItem)
+	- Justification: This endpoint returns a user's private data. To keep personal information safe, it's better to fetch this data directly from the database.
+- `GET /api/users/<user>/recipes/` (UserRecipeCollection)
+	- Justification: This returns a list of recipes created by a specific user. This list changes whenever the user creates a new recipe. So, not caching ensures the user always see the newest list.
+- `GET /api/users/<user>/saves/` (SaveCollection)
+	- Justification: The list of a user's saved recipes is specific to that user and can change frequently as they save or unsave items. So, not caching ensures the user always see the newest list.
+#### Cache Invalidation
+
+The invalidation strategy is to clear the entire cache using `cache.clear()` after any `POST`, `PUT`, or `DELETE` operation that modifies data.
+
+When a recipe, ingredient, or recipe-ingredient relationship is created, updated, or deleted, the `cache.clear()` function is called. This purges all items from the cache. It guarantees that no stale data will ever be served, as all cached data is removed upon any modification.
+
+Admittedly, it's a brute-force approach. A small change can bring complete cache flush. The machemism can be improved into a more fine-grained way in the future.
 
 ---
 
@@ -163,6 +187,12 @@ A function `api_key_required()` is implemented to check the api-key (hash the ra
 
 An `AuthHeaderClient` is implemented in `test.py` to put `TEST_KEY` into the request header for later testing. Scenario `401 unauthorized` is included in the testing case.
 
+**Examples:** 
+- `RecipeCollection.post`: to create a recipe, the user must have registered.
+- `RecipeItem.delete`: to delete a recipe, the user must be the owner.
+- `SaveCollection.get`: only one's self can see one's save collection.
+- `UserItem.put`: only one's self can update one's personal profile.
+
 ---
 
 # Use of AI
@@ -174,7 +204,6 @@ An `AuthHeaderClient` is implemented in `test.py` to put `TEST_KEY` into the req
 - modification: Later documentation update.
 
 ---
-
 # Resources allocation
 
 |         **Task**         | **Student**  | **Estimated time** |
