@@ -179,6 +179,17 @@ Admittedly, it's a brute-force approach. A small change can bring complete cache
 
 ### Authentication
 
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
+</summary>
+<bloquote>
+Explain your authentication scheme here. Describe the authentication requirements for each resource in your API, and your reasoning for the decisions. In addition, provide a plan for how API keys will be distributed, even if the distribution is not currently implemented.
+</bloquote>
+</details>
+
+---
+
 Authentication is done using API-key.
 
 Whenever a new user account is created, the project generates and returns a new api-key for the user (`secrets.token_hex(32)`). The key is only shown to the user once in plaintext after the creation success. Then, the key is stored in the database after hashing (`hash_key`).
