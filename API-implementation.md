@@ -53,9 +53,9 @@ _Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) 
 2. [x] The external libraries that you have used
 3. [x] We recommend to include a set of scripts to execute your tests.
 4. [x] A database file or the necessary files and scripts to automatically populate your database.
-5. [ ] A [README.md](app://obsidian.md/documents/README.md) file containing:
-    - [ ] Dependencies (external libraries)
-    - [ ] Instructions on how to run the different tests for your application.
+5. [x] A [README.md](app://obsidian.md/documents/README.md) file containing:
+    - [x] Dependencies (external libraries)
+    - [x] Instructions on how to run the different tests for your application.
 
 Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
 
@@ -66,6 +66,20 @@ In this section it is your responsibility that your API handles requests correct
 ---
 
 ✏ *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+
+During the initial phase of functional testing, I started with a test skeleton provided by my teammate. To achieve exceptionally high code coverage (>96%) and ensure all corner cases were rigorously addressed, I iteratively expanded and refactored the test suite. Through this automated testing process, I discovered and resolved several deep architectural and logical bugs:
+
+1. URL Converter Interception Logic (404 vs. 204 Error)
+When testing the deletion of a non-existent saved recipe, I expected the API to return a 204 No Content (if the save doesn't exist, do nothing and return success). However, the test kept failing with assert 404 == 204. By analyzing the test logs, I realized that passing a fake recipe ID (e.g., 99) caused the custom RecipeConverter to intercept the request at the routing level and throw a 404 Not Found before the request ever reached the view logic. I fixed the test by passing a real recipe ID (e.g., 3) that the user simply hadn't saved yet. This successfully bypassed the converter's interception and perfectly validated the deep if not existing: fallback logic in the endpoint.
+
+2. Authentication Header Pollution (401 vs. 403 Error)
+When testing authorization boundaries (e.g., using User 2's API key to modify User 1's recipe, expecting a 403 Forbidden), the API unexpectedly returned a 401 Unauthorized. The functional tests helped me pinpoint a critical bug in our custom test client (AuthHeaderClient). By using headers.extend() to inject the secondary test key, Flask did not overwrite the original default key but concatenated them instead (e.g., "dbms-api-key": "key1, key2"), causing the server to reject the malformed token entirely. Fixing this deepened our understanding of HTTP header management and test environment isolation.
+
+3. Database Integrity Constraints and Exception Handling (500 Server Error to 409 Conflict)
+While testing user profile updates (PUT /api/users/{id}/), the test cases exposed a NOT NULL constraint failed crash when the created_at field was omitted. More importantly, attempting to change a username to one that was already taken triggered an unhandled SQLAlchemy IntegrityError, resulting in a 500 Internal Server Error. This boundary testing prompted me to implement a try...except IntegrityError block in the view function to safely rollback the database (db.session.rollback()) and gracefully return a standard 409 Conflict response.
+
+4. Serialization and Assertion Mismatches (KeyError)
+After testing the POST method for saving a recipe, my initial test tried to assert that the returned JSON contained the recipe's title, which immediately triggered a KeyError: 'title'. This made me realize that the Save model's serialize() method was designed to return only the foreign key relationships (recipe_id and user_id) rather than joining the full recipe details. This finding helped me correct the test assertions and better align the data contract expectations between the API and the client.
 
 ---
 
@@ -132,7 +146,7 @@ URL converters are used to automatically transform URL parameters into database 
 Caching is done as introduced in the material.
 
 The caching decisions for all the GET methods and the cache invalidation strategy is explained as below.
-  
+
 #### Caching decisions
 
 The caching strategy is to cache data which is frequently read and does not change frequently. It improves performance by reducing the number of database queries. A `timeout=None` is used, meaning the cache does not expire automatically and is invalidated by specific events.
@@ -157,7 +171,7 @@ The caching strategy is to cache data which is frequently read and does not chan
 - `GET /api/recipes/<recipe>/ingredients/` (RecipeIngredientCollection)
 	- Cached.
 	- Justification: The list of ingredients for a recipe is requested every time the recipe's detail is read. The data only changes when the recipe is modified.
-**not cached:**
+	**not cached:**
 
 - `GET /api/users/` (UserCollection)
 	- Justification: User registration can be frequent. A list of all users is also sensitive information.
