@@ -173,22 +173,10 @@ The invalidation strategy is to clear the entire cache using `cache.clear()` aft
 
 When a recipe, ingredient, or recipe-ingredient relationship is created, updated, or deleted, the `cache.clear()` function is called. This purges all items from the cache. It guarantees that no stale data will ever be served, as all cached data is removed upon any modification.
 
-Admittedly, it's a brute-force approach. A small change can bring complete cache flush. The machemism can be improved into a more fine-grained way in the future.
+**Admittedly, it's a brute-force approach.** A small change can bring complete cache flush. The machemism can be improved into a more fine-grained way in the future.
 
 ---
-
 ### Authentication
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
-</summary>
-<bloquote>
-Explain your authentication scheme here. Describe the authentication requirements for each resource in your API, and your reasoning for the decisions. In addition, provide a plan for how API keys will be distributed, even if the distribution is not currently implemented.
-</bloquote>
-</details>
-
----
 
 Authentication is done using API-key.
 
