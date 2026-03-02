@@ -18,6 +18,7 @@ Our implemented resources are listed as below.
 | UserItem                   | `/api/users/{id}/`                                      | Retrieve or update user profile (e.g., update allergies)     | `GET`, `PUT`, `DELETE` | y           |
 | UserRecipeCollection       | `/api/users/{user_id}/recipes/`                         | List recipes created by a specific user                      | `GET`                  | y           |
 | RecipeNutrition            | `/api/recipes/{id}/nutrition/`                          | Calculate total calories, carbs, etc., from ingredients      | `GET`                  | y           |
+
 ## Basic implementation
 
 **The code repository must contain:**
@@ -27,20 +28,20 @@ Our implemented resources are listed as below.
 3. [ ] We recommend to include a set of scripts to setup and run your server
 4. [ ] A database file or the necessary files and scripts to automatically populate your database.
 5. [ ] A [README.md](app://obsidian.md/documents/README.md) file containing:
-	- Dependencies (external libraries)
-	- How to setup the framework.
-	- How to populate and setup the database.
-	- How to setup (e.g. modifying any configuration files) and run your RESTful API.
-	- The URL to access your API (usually _nameofapplication/api/version/_)=> the path to your application. We mean the entry point, the main endpoint of your API.
+    - Dependencies (external libraries)
+    - How to setup the framework.
+    - How to populate and setup the database.
+    - How to setup (e.g. modifying any configuration files) and run your RESTful API.
+    - The URL to access your API (usually *nameofapplication/api/version/*)=> the path to your application. We mean the entry point, the main endpoint of your API.
 
 _Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) file which is the path to access to your application remotely._
 
 **NOTE: Your code MUST be clearly documented.** For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).  
-**In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.**  
+**In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.**
 
 ---
 
-✏ _You do not need to write anything in this section, just complete the implementation._
+✏ *You do not need to write anything in this section, just complete the implementation.*
 
 ---
 
@@ -64,11 +65,11 @@ Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) t
 
 Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
 
-In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.  
+In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
 
 ---
 
-✏ _Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests._
+✏ *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
 ---
 
@@ -80,7 +81,33 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-✏ _Write your text here_
+##### Addressability
+
+Every conceptual entity or collection in the API is exposed as a unique, addressable resource via a specific and clear URI. Through the routing design in api.py, the resource hierarchy is very well-defined.
+
+**Examples**: Retrieving the collection of all recipes is done via `/api/recipes/`, while precisely locating (or modifying) a specific recipe uses the independent path `/api/recipes/{recipe_id}/`. For nested associated resources, such as a specific ingredient within a specific recipe, there is also a uniquely addressable path: `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/`.
+
+##### Uniform Interface
+
+The API consistently uses standard HTTP methods and JSON-based data formats across all resources to perform CRUD (Create, Read, Update, Delete) operations, and it returns standard HTTP status codes.
+
+- **GET (Read)**: Used for safe, idempotent retrieval of resources. For example, `GET /api/ingredients/` fetches a paginated list of ingredients, and `GET /api/recipes/1/nutrition/` calculates and retrieves the total nutritional values for that recipe.
+- **POST (Create)**: Used to add new resources to a collection. For example, `POST /api/users/` registers a new user, and `POST /api/users/1/saves/` adds a recipe to a user's collection of saved recipes.
+- **PUT (Update)**: Used to update the details of an existing resource. For example, `PUT /api/users/1/` accepts a JSON payload with new password or allergy information to update a user's profile, returning a `204 No Content` upon success.
+- **DELETE (Delete)**: Used to remove resources. For example, `DELETE /api/recipes/1/ingredients/2/` removes a specific ingredient from a recipe.
+- **Standard Status Codes**: The code utilizes comprehensive error handling, such as returning `400 Bad Request` for missing parameters, `409 Conflict` when attempting to create duplicate data, and `415 Unsupported Media Type` for non-JSON payloads, ensuring interface consistency and predictability.
+
+##### Statelessness
+
+The API does not rely on any server-side sessions or cookies to maintain client state. Every single request must be independent and contain all the information necessary for the server to verify and process it.
+
+**Example**: In `auth.py` implementation, a custom API Key authentication mechanism is used. For any operation protected by the `@api_key_required` decorator (such as updating a recipe or viewing personal saves), the client must include a valid `dbms-api-key` in the HTTP request headers. The server independently hashes and verifies this token upon receiving each request and forgets it immediately after processing, without maintaining any connection state.
+
+##### Connectedness
+
+While the system does not implement a fully hypermedia-driven API (HATEOAS), the code fully embraces the connectedness principle during the "resource creation" phase to guide the client's state transitions.
+
+**Example**: When a client successfully creates a new resource via a `POST` request (e.g., in `RecipeCollection` or `UserCollection`), the server not only returns a `201 Created` status but also utilizes Flask's `url_for()` to dynamically generate the exact URI of the new resource. This URI is returned in the `Location` field of the HTTP response header (e.g., `Location: /api/recipes/4/`). This allows the client to directly access or further interact with the newly created resource via that link without needing to construct the URL manually.
 
 ---
 
@@ -94,7 +121,15 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-✏ _Write your text here_
+URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters centralize lookup and validation, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during routing, which slightly reduces transparency.
+
+## Use of URL Parameters
+
+| URL Parameter             | Converter Used              | Property / Reason                                                                                                              |
+| ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `<recipe:recipe>`         | Yes – `RecipeConverter`     | Converts URL value into a `Recipe` object using `Recipe.id` primary key. Used wherever a specific recipe resource is required. |
+| `<user:user>`             | Yes – `UserConverter`       | Converts identifier into a `User` object using `User.id`, ensuring the user exists before request handling.                    |
+| `<ingredient:ingredient>` | Yes – `IngredientConverter` | Converts identifier into an `Ingredient` object using `Ingredient.id` for ingredient-specific operations.                      |
 
 ---
 
@@ -104,7 +139,7 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-✏ _Write your text here_
+✏ *Write your text here*
 
 ---
 
@@ -114,7 +149,7 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-✏ _Write your text here_
+✏ *Write your text here*
 
 ---
 
@@ -129,21 +164,22 @@ A function `api_key_required()` is implemented to check the api-key (hash the ra
 An `AuthHeaderClient` is implemented in `test.py` to put `TEST_KEY` into the request header for later testing. Scenario `401 unauthorized` is included in the testing case.
 
 ---
+
 # Use of AI
 
 - Gemini in VSCode used to generate the initial swagger document `swagger.yaml` for the interfaces.
-- prompt: 
-	- "I want to add swagger doc to my project, give me guidance on how to do it"
-	- "provide written doc in one file for these interfaces including params and returns (code pasting)"
+- prompt:
+    - "I want to add swagger doc to my project, give me guidance on how to do it"
+    - "provide written doc in one file for these interfaces including params and returns (code pasting)"
 - modification: Later documentation update.
 
 ---
 
 # Resources allocation
+
 |         **Task**         | **Student**  | **Estimated time** |
 | :----------------------: | :----------: | :----------------: |
 |   API resource design    |     All      |         5h         |
 | API implementation part1 | Junxuan Ling |        15h         |
 | API implementation part2 |  Anqi Zhou   |        15h         |
 |         Testing          |  Tianyi Liu  |        15h         |
-
