@@ -1,67 +1,60 @@
-# RESTful API implementation
+# 1 RESTful API implementation
 
-## List of implemented resources
+## 1.1 List of implemented resources
 
 Our implemented resources are listed as below.
 
 | Resource name              | Resource url                                            | Resource description                                         | Supported Methods      | Implemented |
 | -------------------------- | ------------------------------------------------------- | ------------------------------------------------------------ | ---------------------- | ----------- |
-| RecipeCollection           | `/api/recipes/`                                         | List all recipes or create a new recipe                      | `GET`, `POST`          | y           |
-| RecipeItem                 | `/api/recipes/{id}/`                                    | Retrieve, update, or delete a specific recipe                | `GET`, `PUT`, `DELETE` | y           |
-| RecipeIngredientCollection | `/api/recipes/{recipe_id}/ingredients/`                 | List or add ingredients for a specific recipe                | `GET`, `POST`          | y           |
-| RecipeIngredientItem       | `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/` | Update amount/unit, or remove a specific ingredient          | `PUT`, `DELETE`        | y           |
-| SaveCollection             | `/api/users/{user_id}/saves/`                           | List or save recipes for a specific user                     | `GET`, `POST`          | y           |
-| SaveItem                   | `/api/users/{user_id}/saves/{recipe_id}/`               | Remove a saved recipe for a specific user                    | `DELETE`               | y           |
-| IngredientCollection       | `/api/ingredients/`                                     | List all available ingredients (used for frontend searching) | `GET`, `POST`          | y           |
-| IngredientItem             | `/api/ingredients/{id}/`                                | Retrieve specific ingredient details (nutrition, allergy)    | `GET`, `PUT`           | y           |
-| UserCollection             | `/api/users/`                                           | Register a new user or list users                            | `GET`, `POST`          | y           |
-| UserItem                   | `/api/users/{id}/`                                      | Retrieve or update user profile (e.g., update allergies)     | `GET`, `PUT`, `DELETE` | y           |
-| UserRecipeCollection       | `/api/users/{user_id}/recipes/`                         | List recipes created by a specific user                      | `GET`                  | y           |
-| RecipeNutrition            | `/api/recipes/{id}/nutrition/`                          | Calculate total calories, carbs, etc., from ingredients      | `GET`                  | y           |
+| RecipeCollection           | `/api/recipes/`                                         | List all recipes or create a new recipe                      | `GET`, `POST`          | yes         |
+| RecipeItem                 | `/api/recipes/{id}/`                                    | Retrieve, update, or delete a specific recipe                | `GET`, `PUT`, `DELETE` | yes         |
+| RecipeIngredientCollection | `/api/recipes/{recipe_id}/ingredients/`                 | List or add ingredients for a specific recipe                | `GET`, `POST`          | yes         |
+| RecipeIngredientItem       | `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/` | Update amount/unit, or remove a specific ingredient          | `PUT`, `DELETE`        | yes         |
+| SaveCollection             | `/api/users/{user_id}/saves/`                           | List or save recipes for a specific user                     | `GET`, `POST`          | yes         |
+| SaveItem                   | `/api/users/{user_id}/saves/{recipe_id}/`               | Remove a saved recipe for a specific user                    | `DELETE`               | yes         |
+| IngredientCollection       | `/api/ingredients/`                                     | List all available ingredients (used for frontend searching) | `GET`, `POST`          | yes         |
+| IngredientItem             | `/api/ingredients/{id}/`                                | Retrieve specific ingredient details (nutrition, allergy)    | `GET`, `PUT`           | yes         |
+| UserCollection             | `/api/users/`                                           | Register a new user or list users                            | `GET`, `POST`          | yes         |
+| UserItem                   | `/api/users/{id}/`                                      | Retrieve or update user profile (e.g., update allergies)     | `GET`, `PUT`, `DELETE` | yes         |
+| UserRecipeCollection       | `/api/users/{user_id}/recipes/`                         | List recipes created by a specific user                      | `GET`                  | yes         |
+| RecipeNutrition            | `/api/recipes/{id}/nutrition/`                          | Calculate total calories, carbs, etc., from ingredients      | `GET`                  | yes         |
 
-## Basic implementation
+## 1.2 Basic implementation
 
 **The code repository must contain:**
 
-1. [x] The source code for the RESTful API 
-2. [x] The external libraries that you have used
+1. [x] The source code for the RESTful API `dbms/`
+2. [x] The external libraries that you have used `requirements.txt`
 3. [x] We recommend to include a set of scripts to setup and run your server
-4. [x] A database file or the necessary files and scripts to automatically populate your database.
+4. [x] A database file or the necessary files and scripts to automatically populate your database. 
 5. [ ] A [README.md](app://obsidian.md/documents/README.md) file containing:
-    - Dependencies (external libraries)
-    - How to setup the framework.
-    - How to populate and setup the database.
-    - How to setup (e.g. modifying any configuration files) and run your RESTful API.
-    - The URL to access your API (usually *nameofapplication/api/version/*)=> the path to your application. We mean the entry point, the main endpoint of your API.
-
-_Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) file which is the path to access to your application remotely._
-
-**NOTE: Your code MUST be clearly documented.** For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).  
-**In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.**
+    - [ ] Dependencies (external libraries)
+    - [ ] How to setup the framework.
+    - [ ] How to populate and setup the database.
+    - [ ] How to setup (e.g. modifying any configuration files) and run your RESTful API.
+    - [ ] ? The URL to access your API (usually *nameofapplication/api/version/*)=> the path to your application. We mean the entry point, the main endpoint of your API.
+- [ ] ? _Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) file which is the path to access to your application remotely._
+- [ ] **NOTE: Your code MUST be clearly documented.** For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).  
+- [ ] **In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.**
 
 ---
 
-### RESTful API testing
-
-💻     **TODO: SOFTWARE TO DELIVER IN THIS SECTION**
+### 1.2.1 RESTful API testing
 
 **The code repository must contain:**
 
-1. [x] The code to test your RESTful API (Functional test)
+1. [x] The code to test your RESTful API (Functional test)  `tests/api_test.py`
     - [x] The code of the test MUST be commented indicating what you are going to test in each test case.
     - [x] The test must include values that force error messages
-2. [x] The external libraries that you have used
-3. [x] We recommend to include a set of scripts to execute your tests.
+2. [x] The external libraries that you have used `requirements.txt`
+3. [ ] We recommend to include a set of scripts to execute your tests.
 4. [x] A database file or the necessary files and scripts to automatically populate your database.
 5. [x] A [README.md](app://obsidian.md/documents/README.md) file containing:
     - [x] Dependencies (external libraries)
     - [x] Instructions on how to run the different tests for your application.
-
-Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
-
-Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
-
-In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
+- [x] Do not forget to include in the [README.md](app://obsidian.md/doc/README.md) the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
+- [x] Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
+- [x] In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
 
 ---
 
@@ -83,45 +76,47 @@ After testing the POST method for saving a recipe, my initial test tried to asse
 
 ---
 
-## REST conformance
+## ## 1.3 REST conformance
 
-##### Addressability
+### 1.3.1 Addressability
 
-Every conceptual entity or collection in the API is exposed as a unique, addressable resource via a specific and clear URI. Through the routing design in api.py, the resource hierarchy is very well-defined.
+Every entity or collection is exposed as a unique, addressable resource through a specific URI. Through the route registration in `api.py`, the resource hierarchy is very clear.
 
-**Examples**: Retrieving the collection of all recipes is done via `/api/recipes/`, while precisely locating (or modifying) a specific recipe uses the independent path `/api/recipes/{recipe_id}/`. For nested associated resources, such as a specific ingredient within a specific recipe, there is also a uniquely addressable path: `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/`.
+**Examples**: 
+- Retrieving the collection of all recipes is done via `/api/recipes/`, while precisely locating a specific recipe uses the path `/api/recipes/{recipe_id}/`. 
+- For nested associated resources, e.g. a specific ingredient within a specific recipe, there is also a uniquely addressable path: `/api/recipes/{recipe_id}/ingredients/{ingredient_id}/`.
 
-##### Uniform Interface
+### 1.3.2 Uniform Interface
 
-The API consistently uses standard HTTP methods and JSON-based data formats across all resources to perform CRUD (Create, Read, Update, Delete) operations, and it returns standard HTTP status codes.
+The API uses standard HTTP methods and JSON-based data formats across all resources to perform CRUD operations, and it returns standard HTTP status codes.
 
-- **GET (Read)**: Used for safe, idempotent retrieval of resources. For example, `GET /api/ingredients/` fetches a paginated list of ingredients, and `GET /api/recipes/1/nutrition/` calculates and retrieves the total nutritional values for that recipe.
-- **POST (Create)**: Used to add new resources to a collection. For example, `POST /api/users/` registers a new user, and `POST /api/users/1/saves/` adds a recipe to a user's collection of saved recipes.
-- **PUT (Update)**: Used to update the details of an existing resource. For example, `PUT /api/users/1/` accepts a JSON payload with new password or allergy information to update a user's profile, returning a `204 No Content` upon success.
-- **DELETE (Delete)**: Used to remove resources. For example, `DELETE /api/recipes/1/ingredients/2/` removes a specific ingredient from a recipe.
-- **Standard Status Codes**: The code utilizes comprehensive error handling, such as returning `400 Bad Request` for missing parameters, `409 Conflict` when attempting to create duplicate data, and `415 Unsupported Media Type` for non-JSON payloads, ensuring interface consistency and predictability.
+- **GET (Read)**: Used for idempotent retrieval of resources. For example, `GET /api/ingredients/` fetches a paginated list of ingredients, and `GET /api/recipes/1/nutrition/` calculates and retrieves the total nutritional values for `recipe 1`.
+- **POST (Create)**: Used to add new resources to a collection. For example, `POST /api/users/` registers a new user, and `POST /api/users/1/saves/` adds a recipe to a user's saved recipe collection.
+- **PUT (Update)**: Used to update the details of an existing resource. For example, `PUT /api/users/1/` accepts a json-payload with new password or allergy information to update `user_1`'s profile, returning a `204 No Content` upon success.
+- **DELETE (Delete)**: Used to remove resources. For example, `DELETE /api/recipes/1/ingredients/2/` removes `ingredient_2` from `recipe_1`.
+- **Standard Status Codes**: The code provides comprehensive error handling, such as returning `400 Bad Request` for missing parameters, `409 Conflict` when attempting to create duplicate data, and `415 Unsupported Media Type` for non-json payloads.
 
-##### Statelessness
+### 1.3.3 Statelessness
 
-The API does not rely on any server-side sessions or cookies to maintain client state. Every single request must be independent and contain all the information necessary for the server to verify and process it.
+The API does not rely on server-side sessions or cookies to maintain client state. Every single request must be independent and contain all the information necessary for the server to verify and process it.
 
-**Example**: In `auth.py` implementation, a custom API Key authentication mechanism is used. For any operation protected by the `@api_key_required` decorator (such as updating a recipe or viewing personal saves), the client must include a valid `dbms-api-key` in the HTTP request headers. The server independently hashes and verifies this token upon receiving each request and forgets it immediately after processing, without maintaining any connection state.
+**Example**: In `auth.py` implementation, a custom API Key authentication mechanism is used. For any operation protected by the `@api_key_required` decorator (such as updating a recipe), the client must include a valid `dbms-api-key` in the HTTP request headers. The server hashes and verifies this token upon each request and forgets it immediately after processing, without maintaining any connection state.
 
-##### Connectedness
+### 1.3.4 Connectedness
 
-While the system does not implement a fully hypermedia-driven API (HATEOAS), the code fully embraces the connectedness principle during the "resource creation" phase to guide the client's state transitions.
+The system does not implement a hypermedia-driven API (HATEOAS). However, the code follows part of the connectedness principle, especially during resource creation, returning the location of the created item to guide the client.
 
-**Example**: When a client successfully creates a new resource via a `POST` request (e.g., in `RecipeCollection` or `UserCollection`), the server not only returns a `201 Created` status but also utilizes Flask's `url_for()` to dynamically generate the exact URI of the new resource. This URI is returned in the `Location` field of the HTTP response header (e.g., `Location: /api/recipes/4/`). This allows the client to directly access or further interact with the newly created resource via that link without needing to construct the URL manually.
+**Example**: When a client successfully creates a new resource via a `POST` request (e.g., in `RecipeCollection` or `UserCollection`), the server not only returns a `201 Created` status but also utilizes Flask's `url_for()` to dynamically generate the exact URI of the new resource. This URI is returned in the `Location` field of the HTTP response header (e.g., `Location: /api/recipes/4/`). This allows the client to directly access or further interact with the newly created resource.
 
 ---
 
-## Extras
+## 1.4 Extras
 
-### URL Converters
+### 1.4.1 URL Converters
 
-URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters centralize lookup and validation, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during routing, which slightly reduces transparency.
+URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters handle lookup and validation in a centralized way, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during every routing, slightly reducing transparency.
 
-## Use of URL Parameters
+## 1.5 Use of URL Parameters
 
 | URL Parameter             | Converter Used              | Property / Reason                                                                                                              |
 | ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -131,7 +126,7 @@ URL converters are used to automatically transform URL parameters into database 
 
 ---
 
-### Schema Validation
+### 1.5.1 Schema Validation
 
 📑  **Fill this section if you used JSON schema validation**
 
@@ -141,13 +136,13 @@ URL converters are used to automatically transform URL parameters into database 
 
 ---
 
-### Caching
+### 1.5.2 Caching
 
 Caching is done as introduced in the material.
 
 The caching decisions for all the GET methods and the cache invalidation strategy is explained as below.
 
-#### Caching decisions
+#### 1.5.2.1 Caching decisions
 
 The caching strategy is to cache data which is frequently read and does not change frequently. It improves performance by reducing the number of database queries. A `timeout=None` is used, meaning the cache does not expire automatically and is invalidated by specific events.
 
@@ -181,7 +176,7 @@ The caching strategy is to cache data which is frequently read and does not chan
 	- Justification: This returns a list of recipes created by a specific user. This list changes whenever the user creates a new recipe. So, not caching ensures the user always see the newest list.
 - `GET /api/users/<user>/saves/` (SaveCollection)
 	- Justification: The list of a user's saved recipes is specific to that user and can change frequently as they save or unsave items. So, not caching ensures the user always see the newest list.
-#### Cache Invalidation
+#### 1.5.2.2 Cache Invalidation
 
 The invalidation strategy is to clear the entire cache using `cache.clear()` after any `POST`, `PUT`, or `DELETE` operation that modifies data.
 
@@ -190,7 +185,7 @@ When a recipe, ingredient, or recipe-ingredient relationship is created, updated
 **Admittedly, it's a brute-force approach.** A small change can bring complete cache flush. The machemism can be improved into a more fine-grained way in the future.
 
 ---
-### Authentication
+### 1.5.3 Authentication
 
 Authentication is done using API-key.
 
@@ -208,20 +203,21 @@ An `AuthHeaderClient` is implemented in `test.py` to put `TEST_KEY` into the req
 
 ---
 
-# Use of AI
+# 2 Use of AI
 
 - Gemini in VSCode used to generate the initial swagger document `swagger.yaml` for the interfaces.
-- prompt:
-    - "I want to add swagger doc to my project, give me guidance on how to do it"
-    - "provide written doc in one file for these interfaces including params and returns (code pasting)"
-- modification: Later documentation update.
+	- prompt:
+	    - "I want to add swagger doc to my project, give me guidance on how to do it"
+	    - "provide written doc in one file for these interfaces including params and returns (code pasting)"
+	- modification: Later documentation update.
 
 ---
-# Resources allocation
+# 3 Resources allocation
 
 |         **Task**         | **Student**  | **Estimated time** |
 | :----------------------: | :----------: | :----------------: |
 |   API resource design    |     All      |         5h         |
-| API implementation part1 | Junxuan Ling |        15h         |
-| API implementation part2 |  Anqi Zhou   |        15h         |
-|         Testing          |  Tianyi Liu  |        15h         |
+| API implementation part1 | Junxuan Ling |        20h         |
+| API implementation part2 |  Anqi Zhou   |        20h         |
+|         Testing          |  Tianyi Liu  |        30h         |
+|       Wiki & Docs        |     All      |        20h         |
