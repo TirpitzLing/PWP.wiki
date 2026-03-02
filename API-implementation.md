@@ -120,7 +120,7 @@ The system does not implement a hypermedia-driven API (HATEOAS). However, the co
 
 URL converters are used to automatically transform URL parameters into database objects. Instead of manually querying the database inside every endpoint, converters handle lookup and validation in a centralized way, ensuring that invalid identifiers return a 404 Not Found. A trade-off is that converters introduce an automatic database query during every routing, slightly reducing transparency.
 
-## 1.5 Use of URL Parameters
+**Use of URL Parameters**
 
 | URL Parameter             | Converter Used              | Property / Reason                                                                                                              |
 | ------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -189,7 +189,7 @@ The caching strategy is to cache data which is frequently read and does not chan
 	- Justification: This returns a list of recipes created by a specific user. This list changes whenever the user creates a new recipe. So, not caching ensures the user always see the newest list.
 - `GET /api/users/<user>/saves/` (SaveCollection)
 	- Justification: The list of a user's saved recipes is specific to that user and can change frequently as they save or unsave items. So, not caching ensures the user always see the newest list.
-#### 1.5.2.2 Cache Invalidation
+#### 1.4.3.2 Cache Invalidation
 
 The invalidation strategy is to clear the entire cache using `cache.clear()` after any `POST`, `PUT`, or `DELETE` operation that modifies data.
 
