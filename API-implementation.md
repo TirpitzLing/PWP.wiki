@@ -210,6 +210,14 @@ An `AuthHeaderClient` is implemented in `test.py` to put `TEST_KEY` into the req
 	    - "I want to add swagger doc to my project, give me guidance on how to do it"
 	    - "provide written doc in one file for these interfaces including params and returns (code pasting)"
 	- modification: Later documentation update.
+- Gemini used after initial test functions to generate similar test functions for other resources. 
+	- prompt:
+		- "According to the existing test cases, write tests for these interfaces (code pasting)."
+	- modification: Final improvement of test coverage was done manually.
+- Gemini is used for improving coverage rate of the test.
+	- prompt: "Based on this test log, could give me some suggestion on what I could improve to increase the coverage rate".
+	- modification: Improved testing script based on AI suggestions.
+	
 
 ---
 # 3 Resources allocation
