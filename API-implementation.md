@@ -126,23 +126,32 @@ URL converters are used to automatically transform URL parameters into database 
 
 ---
 
-### 1.5.1 Schema Validation
-
-📑  **Fill this section if you used JSON schema validation**
+### 1.4.2 Schema Validation
 
 ---
 
-✏ *Write your text here*
+Each model defines a JSON schema to validate incoming API data and ensure consistency between client requests and database constraints. The schemas primarily follow three design decisions:
+
+**1. Required vs Optional Fields**
+Fields marked nullable=False or logically essential for resource creation are placed in the required list. Optional database columns use ["type", "null"] so partial updates and flexible input are allowed.
+
+**2. Type Validation Based on Database Columns**
+Schema types directly mirror SQLAlchemy column types. Datetime values are validated as ISO-8601 strings to remain JSON-compatible while preserving precision.
+
+**3. Security and API Design Choices**
+Sensitive information is carefully handled to maintain security while keeping the API simple. Passwords are only accepted during deserialization and are never returned in responses. API keys are stored in hashed form and excluded from serialization. Foreign key fields such as `created_by`, `recipe_id`, and `user_id` are validated as integer identifiers rather than nested objects, reducing payload complexity and avoiding unnecessary validation dependencies.
+
+Overall, the schemas prioritize minimal required input, database-aligned validation, and security-conscious exposure of fields.
 
 ---
 
-### 1.5.2 Caching
+### 1.4.3 Caching
 
 Caching is done as introduced in the material.
 
 The caching decisions for all the GET methods and the cache invalidation strategy is explained as below.
 
-#### 1.5.2.1 Caching decisions
+#### 1.4.3.1 Caching decisions
 
 The caching strategy is to cache data which is frequently read and does not change frequently. It improves performance by reducing the number of database queries. A `timeout=None` is used, meaning the cache does not expire automatically and is invalidated by specific events.
 
@@ -185,7 +194,7 @@ When a recipe, ingredient, or recipe-ingredient relationship is created, updated
 **Admittedly, it's a brute-force approach.** A small change can bring complete cache flush. The machemism can be improved into a more fine-grained way in the future.
 
 ---
-### 1.5.3 Authentication
+### 1.4.4 Authentication
 
 Authentication is done using API-key.
 
