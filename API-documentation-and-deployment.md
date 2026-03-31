@@ -1,36 +1,21 @@
-# Important information for Deadline 4
-
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 4** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+**This chapter should be completed by Deadline 4**
 
 ---
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
 
-<bloquote>
-In this chapter, the students&nbsp;<strong>are going to make the API available for others to use. To that end, they are going to write documentation and deploy the API in a network infrastucture to make it available for others to sue</strong>
+📑  **Chapter summary**
 
-<h3>SECTION GOALS: </h3>
-<ul>
-<li>Write API documentation</li>
-<li>Deploy an API in an infrastucture (either Docker or server)</li>
-</ul>
+In this chapter, the students **are going to make the API available for others to use. To that end, they are going to write documentation and deploy the API in a network infrastucture to make it available for others to sue**
 
-</details>
+### SECTION GOALS:
+
+- Write API documentation
+- Deploy an API in an infrastucture (either Docker or server)
 
 ---
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 19 points)</strong>
-</summary>
 
-<bloquote>
+✔     **Chapter evaluation (max 19 points)**
+
 You can get a maximum of 19 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
 
 ---
 
@@ -38,38 +23,26 @@ You can get a maximum of 19 points after completing this section. More detailed 
 
 ## API Documentation
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+📑  **Content that must be included in the section**
 
-<bloquote>
-<p>Use any of the tools presented in Exercise 3 to document the API. 
+Use any of the tools presented in Exercise 3 to document the API.
 
 For all resources you must cover:
-<ul>
-<li>The possible HTTP methods exposed by this resource</li>
-<li>The headers in the request and responses</li>
-<li>The media type utilized (in the response Content-Type header). If you are utilizing your own media-type you must describe it in the section Own media type implementation.</li>
-<li>The format of the HTTP request body (just for PUT/POST), providing a clear example. If necessary, comment the example.</li>
-<li>The format of the HTTP response body, providing a clear example. If necessary, comment the example.</li>
-<li>The error conditions, status code and format of the error response, providing a clear example.</li>
-<li><em>If you are using an hypermedia type you must provide the profile utilized, including:</em> 
-<ul>
-<li>Link relations. Include methods and format of the requests if they are defined in the media type. Use as much as possible IANA defined relations.</li>
-<li>Semantic descriptors. If you utilize a descriptor used in some other profile (e.g. <a href="http://schema.org/docs/schemas.html">schema.org</a>) provide the link. </li>
-<li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
-</ul>
 
-</bloquote>
-
-</details>
+- The possible HTTP methods exposed by this resource
+- The headers in the request and responses
+- The media type utilized (in the response Content-Type header). If you are utilizing your own media-type you must describe it in the section Own media type implementation.
+- The format of the HTTP request body (just for PUT/POST), providing a clear example. If necessary, comment the example.
+- The format of the HTTP response body, providing a clear example. If necessary, comment the example.
+- The error conditions, status code and format of the error response, providing a clear example.
+- _If you are using an hypermedia type you must provide the profile utilized, including:_
+    - Link relations. Include methods and format of the requests if they are defined in the media type. Use as much as possible IANA defined relations.
+    - Semantic descriptors. If you utilize a descriptor used in some other profile (e.g. [schema.org](http://schema.org/docs/schemas.html)) provide the link.
+    - If you are extending other profiles, do not forget to link to the extended profile.
 
 ---
 
-
-:pencil2: <em>Put the link to your API documentation here</em>
-
+✏ _Put the link to your API documentation here_
 
 ---
 
@@ -77,79 +50,78 @@ For all resources you must cover:
 
 **NOTE: This section might have some changes along the course, please stay tunned to possible modifications. They will be discussed in Discord / Lovelace**
 
-
 ## Deployment architecture
+
 ### Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-You must provide an architecture diagram of the system ready for production deployment, including all the different components as well as their connections. 
+📑  **Content that must be included in the section**
 
-
-</bloquote>
-
-</details>
+You must provide an architecture diagram of the system ready for production deployment, including all the different components as well as their connections.
 
 ---
 
-:pencil2: *Add your diagram here*
+✏ _Add your diagram here_
 
 ---
 
 ### Tools description
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+📑  **Content that must be included in the section**
 
-<bloquote>
-List all components you are using and a description of the role and functionality that this component has in the system. Explain why this component is necessary for and list alternatives. 
-
-</bloquote>
-
-</details>
+List all components you are using and a description of the role and functionality that this component has in the system. Explain why this component is necessary for and list alternatives.
 
 ---
 
-:pencil2: *Add your text here*
+- **Docker**: 
+	- We use containerization to simplify local deployment for other developers. 
+	- Setting up a new environment suitable for a tool can be troublesome, docker solves this problem by wrapping the app and the environment into a container which migrates easily.
+	- Alternative: Virtual Machine.
+- **Flask & Werkzeug**: 
+	- Flask is the basic web framework for the application. It handles the HTTP request-response cycle, routing, and application configuration. Werkzeug is the underlying WSGI library that handles the low-level HTTP networking. 
+	- They act as the backbone of the application, connecting web requests to the Python backend logic.
+	- Alternative: FastAPI.
+- **SQLAlchemy**: 
+	- Flask-SQLAlchemy integrates SQLAlchemy into the Flask app. It enables interacting with the database using Python classes and objects instead of SQL queries. 
+	- It abstracts the database engine and makes database queries easier to write.
+	- Alternative: SQLModel.
+- **RESTful API Extension**: 
+	- It's an extension for Flask that adds support for quickly building REST APIs. 
+	- It simplifies API creation by automatically handling JSON serialization, request parsing, and HTTP method routing within dedicated Resource classes.
+	- Alternative: FastAPI.
+- **Swagger UI**: 
+	- It's a mature framework to serve the API documentation and allows easy testing. 
+	- Documentation allows other developers to explore the API, facilitating relevant future development.
+	- Alternative: Postman interface docs.
+- **Pytest**: 
+	- It's for writing and executing unit and integration tests. 
+	- It ensures that the code works as expected and helps catch regressions.
+	- Alternative: Python unittest.
+- **Click**: 
+	- It's package for creating command-line interfaces. 
+	- It allows developers to create custom setup scripts.
+	- Alternative: Python argparse.
 
 ---
 
 ## Deployment
 
-<details>
-<summary>
-:computer: Content that must be included in this section
-</summary>
+💻 Content that must be included in this section
 
-<bloquote>
-You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working
-&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>Scripts needed to setup the environment and deploy the web apit&nbsp;</li>
-	<li>Software needed to create and maintain the certificates </li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>List of components that must be installed</li>
-			<li>How to setup the environment</li>
-			<li>How to deploy the web api into the environment</li>
-			<li>How to run the different tests to check that your environment is properly configure</li>
-		</ul>
-	</li>
-</ol>
-<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or created by AI.</strong>
-</bloquote>
+You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working      **TODO: SOFTWARE TO DELIVER IN THIS SECTION** **The code repository must contain:**
 
-</details>
+1. Scripts needed to setup the environment and deploy the web apit 
+2. Software needed to create and maintain the certificates
+3. A [README.md](app://obsidian.md/doc/README.md) file containing:
+    - List of components that must be installed
+    - How to setup the environment
+    - How to deploy the web api into the environment
+    - How to run the different tests to check that your environment is properly configure
+
+**Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or created by AI.**
 
 ---
 
-:pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
+📝 _Do not need to write anything here. Deploy your API and include all necessary files in the repository_
 
 ---
 
@@ -157,14 +129,18 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+📝 If you have use AI during this deliverable, explain what tool/s you have used and how.
+
+- Gemini, documentation: for interface request & response example generation
+	- prompt: generate an example for every schema. (pasting)
+- Gemini, documentation: for error code specific message examples (same status code may have different error messages in different interfaces).
+	- prompt: according to the interface implementation (code pasting), add error code response message examples.
 
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+
+| **Task**                   | **Student** | **Estimated time** |
+| -------------------------- | ----------- | ------------------ |
+| documentation completion 1 | Anqi Zhou   | 10h                |
+| dockerfile                 | Anqi Zhou   | 10h                |
