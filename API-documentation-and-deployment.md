@@ -60,7 +60,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-✏ _Add your diagram here_
+![Deploy Diagram](uploads/Deploy-Diagram.png)
 
 ---
 
@@ -100,6 +100,14 @@ List all components you are using and a description of the role and functionalit
 	- It's package for creating command-line interfaces. 
 	- It allows developers to create custom setup scripts.
 	- Alternative: Python argparse.
+- **Gunicorn**: 
+	- We use Gunicorn as the production-grade WSGI HTTP Server to serve our Flask application. 
+	- The built-in Flask server is not designed to handle concurrent requests efficiently or securely in production. Gunicorn solves this by utilizing a pre-fork worker model to handle multiple concurrent API requests.
+	- Alternative: uWSGI.
+- **NGINX**: 
+	- NGINX is deployed as the front-end reverse proxy. 
+	- It is essential for shielding the Gunicorn application server from direct public exposure, mitigating slow-client attacks, handling concurrent connections efficiently, and routing incoming HTTP traffic on port 80 to the internal backend.
+	- Alternative: Apache HTTP Server.
 
 ---
 
