@@ -101,7 +101,7 @@ List all components you are using and a description of the role and functionalit
 	- It allows developers to create custom setup scripts.
 	- Alternative: Python argparse.
 - **Gunicorn**: 
-	- We use Gunicorn as the production-grade WSGI HTTP Server to serve our Flask application. 
+	- We use Gunicorn as the WSGI HTTP Server to serve our Flask application. 
 	- The built-in Flask server is not designed to handle concurrent requests efficiently or securely in production. Gunicorn solves this by utilizing a pre-fork worker model to handle multiple concurrent API requests.
 	- Alternative: uWSGI.
 - **NGINX**: 
