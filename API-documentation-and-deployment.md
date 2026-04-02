@@ -143,6 +143,10 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 	- prompt: generate an example for every schema. (pasting)
 - Gemini, documentation: for error code specific message examples (same status code may have different error messages in different interfaces).
 	- prompt: according to the interface implementation (code pasting), add error code response message examples.
+- Gemini, for deployment troubleshooting.
+	- prompt: I deployed my project on the server, when I access it with <my-ip>:10013, it shows a 404 Error.
+- Gemini, generate automated update & deployment
+	- prompt: write me a windows batch script that automatically fetches updates from the github main branch at regular intervals. after fetching, check if theres a hidden branch to determine if there are updates. if there are, fetch the updates and restarts docker; otherwise, wait 15 minutes and repeats the loop.
 
 ---
 
@@ -152,3 +156,5 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 | -------------------------- | ----------- | ------------------ |
 | documentation completion 1 | Anqi Zhou   | 10h                |
 | dockerfile                 | Anqi Zhou   | 10h                |
+| deployment                 | Tianyi Liu  | 6h                 |
+| documentation completion 2 | Tianyi Liu  | 5h                 |
