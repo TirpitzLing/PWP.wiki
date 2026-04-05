@@ -42,7 +42,7 @@ For all resources you must cover:
 
 ---
 
-https://edvic.ddns.net/api/docs
+https://edvic.ddns.net/api/docs/
 
 ---
 
