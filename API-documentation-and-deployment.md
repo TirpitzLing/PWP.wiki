@@ -158,3 +158,4 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 | dockerfile                 | Anqi Zhou   | 10h                |
 | deployment                 | Tianyi Liu  | 6h                 |
 | documentation completion 2 | Tianyi Liu  | 5h                 |
+| documentation completion 3 | Junxuan Ling  | 3h                 |
