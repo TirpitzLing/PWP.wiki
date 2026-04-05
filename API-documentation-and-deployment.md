@@ -42,7 +42,7 @@ For all resources you must cover:
 
 ---
 
-✏ _Put the link to your API documentation here_
+https://edvic.ddns.net/api/docs
 
 ---
 
