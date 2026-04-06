@@ -71,23 +71,37 @@ You must provide an architecture diagram of the system ready for production depl
 List all components you are using and a description of the role and functionality that this component has in the system. Explain why this component is necessary for and list alternatives.
 
 ---
-
+#### Infrastructure & Deployment Environment
 - **Docker**: 
 	- We use containerization to simplify local deployment for other developers. 
 	- Setting up a new environment suitable for a tool can be troublesome, docker solves this problem by wrapping the app and the environment into a container which migrates easily.
 	- Alternative: Virtual Machine.
+- **NGINX**: 
+	- NGINX is deployed as the front-end reverse proxy. 
+	- It is essential for shielding the Gunicorn application server from direct public exposure, mitigating slow-client attacks, handling concurrent connections efficiently, and routing incoming HTTP traffic on port 80 to the internal backend.
+	- Alternative: Apache HTTP Server.
+- **Gunicorn**: 
+	- We use Gunicorn as the WSGI HTTP Server to serve our Flask application. 
+	- The built-in Flask server is not designed to handle concurrent requests efficiently or securely in production. Gunicorn solves this by utilizing a pre-fork worker model to handle multiple concurrent API requests.
+	- Alternative: uWSGI.
+
+#### Core Application Framework
 - **Flask & Werkzeug**: 
 	- Flask is the basic web framework for the application. It handles the HTTP request-response cycle, routing, and application configuration. Werkzeug is the underlying WSGI library that handles the low-level HTTP networking. 
 	- They act as the backbone of the application, connecting web requests to the Python backend logic.
 	- Alternative: FastAPI.
+- **Flask-RESTful**: 
+	- It's an extension for Flask that adds support for quickly building REST APIs. 
+	- It simplifies API creation by automatically handling JSON serialization, request parsing, and HTTP method routing within dedicated Resource classes.
+	- Alternative: FastAPI.
+
+#### Data Management Layer
 - **SQLAlchemy**: 
 	- Flask-SQLAlchemy integrates SQLAlchemy into the Flask app. It enables interacting with the database using Python classes and objects instead of SQL queries. 
 	- It abstracts the database engine and makes database queries easier to write.
 	- Alternative: SQLModel.
-- **RESTful API Extension**: 
-	- It's an extension for Flask that adds support for quickly building REST APIs. 
-	- It simplifies API creation by automatically handling JSON serialization, request parsing, and HTTP method routing within dedicated Resource classes.
-	- Alternative: FastAPI.
+
+#### Development, Documentation & Testing Tools
 - **Swagger UI**: 
 	- It's a mature framework to serve the API documentation and allows easy testing. 
 	- Documentation allows other developers to explore the API, facilitating relevant future development.
@@ -95,19 +109,11 @@ List all components you are using and a description of the role and functionalit
 - **Pytest**: 
 	- It's for writing and executing unit and integration tests. 
 	- It ensures that the code works as expected and helps catch regressions.
-	- Alternative: Python unittest.
+	- Alternative: Python unit test.
 - **Click**: 
 	- It's package for creating command-line interfaces. 
 	- It allows developers to create custom setup scripts.
 	- Alternative: Python argparse.
-- **Gunicorn**: 
-	- We use Gunicorn as the WSGI HTTP Server to serve our Flask application. 
-	- The built-in Flask server is not designed to handle concurrent requests efficiently or securely in production. Gunicorn solves this by utilizing a pre-fork worker model to handle multiple concurrent API requests.
-	- Alternative: uWSGI.
-- **NGINX**: 
-	- NGINX is deployed as the front-end reverse proxy. 
-	- It is essential for shielding the Gunicorn application server from direct public exposure, mitigating slow-client attacks, handling concurrent connections efficiently, and routing incoming HTTP traffic on port 80 to the internal backend.
-	- Alternative: Apache HTTP Server.
 
 ---
 
