@@ -74,7 +74,7 @@ List all components you are using and a description of the role and functionalit
 #### Infrastructure & Deployment Environment
 - **Docker**: 
 	- We use containerization to simplify local deployment for other developers. 
-	- Setting up a new environment suitable for a tool can be troublesome, docker solves this problem by wrapping the app and the environment into a container which migrates easily.
+	- Setting up a new environment suitable for a tool can be troublesome, docker solves this problem by wrapping the app and the environment into a container which migrates easily. We also use Docker as our built-in monitor and control system. Docker's `restart: always` policy automatically recovers crashed containers, while Docker logs centralize our traffic and security monitoring, eliminating the need for external tools like Supervisor.
 	- Alternative: Virtual Machine.
 - **NGINX**: 
 	- NGINX is deployed as the front-end reverse proxy. 
