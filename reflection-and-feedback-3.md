@@ -45,9 +45,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ## Student name
 ---
 
-
-
-:pencil2: *Write the name of the student that wrote this section*
+Ling, Junxuan
 
 ---
 ## Future Work
@@ -65,9 +63,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-
-
-:pencil2: *Write here your text*
+To improve our Daily Bowl Management System API, I would consider its extensibility. Since the topic can add more elements such as customized recipe adjustments for taste intensity, the API could become complicated. Adding multi-functional requirements often contradicts the goal of a clean, generic API, making the documentation look cluttered. To find a balance is where the point we need. For the client application, we could implement changes to better suit different user needs.
 
 ---
 
@@ -86,8 +82,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+If I started the project after the course ends, I would create a complete plan for every part beforehand. I would reduce unnecessary README writing to keep the repository from feeling messy. My goal would be to simplify everything, no overthinking, just hit the requirements precisely.
 
 ---
 
@@ -108,7 +103,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The most difficult part for me was being new to this topic, while my teammates were experienced RESTful developers. Sometimes, I found it hard to catch up with their pace.
 
 ---
 
@@ -128,7 +123,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The coursework is very good for students to practice. The exercises are helpful for the subsequent deliverables. Overall, it's a good course, and I don't think anything needs to be changed.
 
 ---
 
