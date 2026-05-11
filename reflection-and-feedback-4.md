@@ -47,7 +47,7 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 
 
 
-:pencil2: *Write the name of the student that wrote this section*
+:pencil2: Tianyi Liu
 
 ---
 ## Future Work
@@ -67,7 +67,7 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 
 
-:pencil2: *Write here your text*
+:pencil2: I would improve the frontend, the biggest missing piece is offline support. Users should still be able to read their saved recipes even if their connection drops in the kitchen. For our media, moving it to cloud storage like AWS S3 could be a necessary next step.
 
 ---
 
@@ -87,7 +87,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+:pencil2: If I had started this project after finishing the course, I would have established a much stricter version control and collaboration workflow from day one. During development, we frequently ran into diverging branches and messy merge conflicts because we didn't define a clear branching strategy early on. 
 
 ---
 
@@ -108,7 +108,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: The main difficulty I encountered during this project was in frontend, managing global state and asynchronous data synchronization. I am not familiar with flutter, and keeping the "saved" status of recipes synced across the all screens was very challenging until I learnt to use a centralized GlobalSaveManager.
 
 ---
 
@@ -128,7 +128,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+:pencil2: I think this course provided a solid foundation in full-stack development by covering the stacks. Except explaining the technical functionality, the course  demonstrated how to architect, design, and document a backend for real-world applications.
 
 ---
 
