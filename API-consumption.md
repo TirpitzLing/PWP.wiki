@@ -131,7 +131,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-✏ _Implement your client and include a few screenshots of the final version of the client to show that meets the requirements_
+About the client, refer to its repository: https://github.com/zhouanqi1231/daily_bowl
 
 ---
 

@@ -6,9 +6,8 @@
 
 ## Future Work
 
-Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed
+*Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed*
 
----
 
 **API**
 
@@ -27,13 +26,9 @@ There are many functions waiting to be implemented in this client. For example:
 - A natural functionality, querying recipes by key words was not implemented
 - Recipe image upload functionality. We were not able to implement it due to time limit.
 
----
-
 ## Lessons learnt
 
-Discuss in this section the things that you would have done differently if you started the project after this course ends.
-
----
+*Discuss in this section the things that you would have done differently if you started the project after this course ends.*
 
 - Linter tool: I rarely use these tools before, but now I understand they are great help during sustainable development. Next time I would start using them at the very beginning.
 - Unit test: I'm not used to write test code, but this course shows me its necessity. Still, our client code does not include unit tests. We would have assigned more time on it to make the client development more professional.
@@ -41,14 +36,9 @@ Discuss in this section the things that you would have done differently if you s
 - Communication: Communication within the team is important, next time we should have more team meetings to align the progress.
 - Design a concise and elegant app instead of a "comprehensive" one.
 
-
----
-
 ## Comments about the project
 
-Comment where you encountered the main difficulties while doing your project work. Discuss about the easiest/most difficult parts of the project. Provide convincing statements.
-
----
+*Comment where you encountered the main difficulties while doing your project work. Discuss about the easiest/most difficult parts of the project. Provide convincing statements.*
 
 Difficulties:
 
@@ -59,14 +49,9 @@ Difficulties:
 Easiest part:
 
 - API development: it was done after the understanding of the principles and REST packages provided a solid base. Once one interface was completed, it became extremely easy to finish.
-
----
-
 ## Comments about the course
 
-Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?
-
----
+*Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?*
 
 I find this course helpful. Hands-on experience on building a real web app system from nothing is highly valuable even for students who do not plan to become a web developer. The design philosophy behind REST API also reveals how standard facilitates developments.
 
@@ -80,9 +65,6 @@ There're several points I specifically like about this course:
 There are also some confusions. Here're some questions we were not sure about during development:
 
 - How decoupled should the auxiliary service be? We ended up using a new container, but the code of this new service is still in the same repo as the API. It's confusing, because in the criteria, it says "it can be just an approximation of such behavior - the interaction part is what counts", but in project work assignment, it sometimes refers to the auxiliary service as the "third" repo, implying highly-decoupledness.
-
----
-
 # Use of AI
 
 **AI is forbidden in this section**

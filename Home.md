@@ -6,5 +6,5 @@
 |Author 3 name| Junxuan Ling |
 |Evaluation mode |       |
 |API repo| https://github.com/TirpitzLing/PWP |
-|Client Repo|            |
+|Client Repo|  https://github.com/zhouanqi1231/daily_bowl          |
 |Auxiliary service repo| |
