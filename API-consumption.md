@@ -28,7 +28,39 @@ You must provide a description of the application. You must clarify which are th
 
 ---
 
-✏ _Write here your application description_
+The Daily Bowl client is a cross-platform mobile application built with Flutter that serves as the frontend for the Daily Bowl Management System (DBMS) RESTful API. The application provides users with a complete recipe discovery, creation, and management experience centered around food and nutrition.
+
+The main goal of this app is to bring our backend API to life. Instead of just testing the database with generic technical tools, this app was built to prove that our system can smoothly handle real-world, everyday user actions.
+
+People would use this app because it acts as a smart, personal digital cookbook. Whether you want to browse for dinner ideas by cuisine type, write down and edit your own secret family recipes with exact ingredients, or keep track of your food allergies and daily nutrition, this app has you covered. It's also designed specifically for mobile phones, meaning it feels fast, saves your favorite recipes instantly, and remembers your preferences without making you wait for things to load.
+
+**Functionality Provided by the RESTful API**
+Behind the scenes, the RESTful API does all the heavy lifting to make the app work. Its main functionalities include:
+
+- **Discover** recipes by category or search, with nutritional breakdowns and allergy warnings
+
+- **Create and manage** personal recipes with ingredients, step-by-step instructions, and photos
+- **Save** favorite recipes to a personal collection and track which ones have been cooked
+- **Monitor** dietary health through a weekly nutrition report and activity heatmap
+- **Customize** dietary preferences by managing allergy profiles
+
+### API Resources and Methods Accessed by the Client
+
+| Resource | Endpoint | Methods Used | Purpose in the Client |
+|---|---|---|---|
+| Token | `/api/tokens/` | `POST`, `DELETE` | Login (create session token); Logout (revoke token) |
+| UserCollection | `/api/users/` | `GET`, `POST` | List all users for display-name resolution; Register a new account |
+| UserItem | `/api/users/{id}/` | `GET`, `PUT` | Fetch user profile and allergy data; Update name, email, password, or allergies |
+| UserRecipeCollection | `/api/users/{id}/recipes/` | `GET` | Fetch the list of recipes created by the current user |
+| SaveCollection | `/api/users/{id}/saves/` | `GET`, `POST` | List all saved recipe IDs; Save a recipe to the user's collection |
+| SaveItem | `/api/users/{id}/saves/{rid}/` | `DELETE` | Remove a recipe from the saved collection |
+| RecipeCollection | `/api/recipes/` | `GET`, `POST` | Browse recipes with pagination (`?limit=&offset=`), filtering (`?cuisine_type=`, `?title=`), and category aggregation (`?aggregate=categories`); Create a new recipe |
+| RecipeItem | `/api/recipes/{id}/` | `GET`, `PUT`, `DELETE` | View full recipe details; Edit an existing recipe; Delete a recipe |
+| RecipeIngredientCollection | `/api/recipes/{id}/ingredients/` | `GET`, `POST` | Load existing ingredient bindings for a recipe; Add a new ingredient binding to a recipe |
+| RecipeIngredientItem | `/api/recipes/{id}/ingredients/{iid}/` | `PUT`, `DELETE` | Update amount/unit of an existing ingredient binding; Remove a specific ingredient from a recipe |
+| RecipeNutrition | `/api/recipes/{id}/nutrition/` | `GET` | Calculate nutritional totals (calories, protein, carbs, fat) for a recipe |
+| IngredientCollection | `/api/ingredients/` | `GET`, `POST` | Fetch all ingredient names for autocomplete suggestions; Create a new ingredient |
+| IngredientItem | `/api/ingredients/{id}/` | `GET` | Resolve an ingredient's name, nutritional values, and allergy tags |
 
 ---
 
@@ -37,10 +69,23 @@ You must provide a description of the application. You must clarify which are th
 📑  **Content that must be included in the section**
 
 Provide a use case diagram of your application. For each case, specify which is the API resource/s that cover the given functionality
+![Use Case Diagram](uploads/daily_bowl_use_case_diagram.png)
 
 ---
 
-✏ _Draw your diagram here including a discussion of use cases_
+✏ The following use case diagram describes all functional capabilities of the Daily Bowl client. The single actor is the User. Use cases are grouped into five functional areas: Authentication, Recipe Discovery, Recipe Management, Personal Profile, and Social.
+
+#### **Discussion of Use Cases**
+
+**Authentication (UC1–UC3):** Before accessing any personal features, a user must register an account (`POST /api/users/`) and log in (`POST /api/tokens/`) to obtain an API key. The API key is stored locally in the device's secure preferences and attached to all subsequent requests. Logout (`DELETE /api/tokens/`) revokes the key and clears local session state. All recipe browsing and discovery features remain available without authentication.
+
+**Recipe Discovery (UC4–UC8):** The primary entry point is browsing recipes by cuisine type (`GET /api/recipes/?cuisine_type={type}`) . This maps to the "Explore" feed and the categorized-recipe page that opens when a category card is tapped. Users may also search by title from the categorized-recipe page's app bar. Tapping any recipe card navigates to the recipe detail screen, which fetches the full recipe (`GET /api/recipes/{id}/`), its ingredient bindings (`GET /api/recipes/{id}/ingredients/`), individual ingredient details for allergy information (`GET /api/ingredients/{id}/`), and computed nutrition totals (`GET /api/recipes/{id}/nutrition/`). Allergy tags are color-coded against the user's own allergy profile (`GET /api/users/{id}/`).
+
+**Recipe Management (UC9–UC12):** Authenticated users can create new recipes from scratch (`POST /api/recipes/` + `POST /api/ingredients/` + `POST /api/recipes/{id}/ingredients/`) including uploading a photo from the device camera or gallery. Editing a recipe (`PUT /api/recipes/{id}/`) pre-fills the creation form with existing data, resolves ingredient names via `GET /api/ingredients/{id}/`, and replaces the old ingredient bindings (`DELETE /api/recipes/{id}/ingredients/` + re-create). Deleting a recipe (`DELETE /api/recipes/{id}/`) is available by swiping left on a recipe card in the user's profile "My Recipes" list.
+
+**Personal Profile (UC13–UC17):** The profile screen shows the user's name, recipe count, save count, and an activity heatmap built from locally-tracked events. It also lists the user's own recipes (`GET /api/users/{id}/recipes/`) and provides access to the weekly nutrition report and saved recipe list (`GET /api/users/{id}/saves/`). Profile settings (`PUT /api/users/{id}/`) support changing name, email, and password. Allergy settings (`PUT /api/users/{id}/`) let users select from a predefined list of allergens, cached locally for instant display and synced to the server.
+
+**Social (UC18):** From the recipe detail screen, users can invoke the system share sheet (`share_plus` plugin) to share a recipe title and description to other apps.
 
 ---
 
