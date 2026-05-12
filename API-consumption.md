@@ -109,7 +109,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-✏ ![Screen Workflow](uploads/flow_of_ui.png)
+✏ 
 
 ## Client implementation
 
