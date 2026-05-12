@@ -149,7 +149,7 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-✏ _Write your description here_
+The auxiliary service is an asynchronous worker responsible for generating personalized nutrition reports. The workflow begins when the client submits a POST request to /users/{user}/reports/, allowing the user to select specific recipes, then receive feedback on dietary intake suggestions. To process this job, the auxiliary service proactively calls the main dbms API's Recipe Nutrition endpoint (GET /api/recipes/{recipe_id}/nutrition/) to extract detailed nutritional data for the selected recipes. Afterward, the client simply polls the main dbms API to check the report's generation status or to download the final PDF. Because nutritional data aggregation and PDF rendering are highly compute- and I/O-intensive tasks. Executing these operations synchronously on the main API server would block the main thread for extended periods, severely degrading system throughput and resulting in timeouts and unresponsiveness.
 
 ---
 
