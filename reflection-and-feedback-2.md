@@ -1,8 +1,6 @@
 # Analysis and reflection
 
-### Anqi Zhou
-
----
+Anqi Zhou
 
 ## Future Work
 
