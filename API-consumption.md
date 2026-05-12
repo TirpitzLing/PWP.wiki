@@ -189,11 +189,9 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 # Use of AI
 
----
+- Gemini was used during the initial development of the mobile app, for the students were not familiar with Flutter before. This includes a list of questions regarding how Flutter works and request for guidance while implementing the design.
+- Gemini was also used to implement complex widgets of the app, such as the heatmap.
 
-📝 If you have use AI during this deliverable, explain what tool/s you have used and how.
-
----
 
 # Resources allocation
 
