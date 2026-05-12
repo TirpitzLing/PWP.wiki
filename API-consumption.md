@@ -111,7 +111,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-✏ _Add your diagrams here_
+✏ ![Screen Workflow](uploads/flow_of_ui.png)
 
 ## Client implementation
 
