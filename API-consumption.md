@@ -147,7 +147,13 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-The auxiliary service is an asynchronous worker responsible for generating personalized nutrition reports. The workflow begins when the client submits a POST request to /users/{user}/reports/, allowing the user to select specific recipes, then receive feedback on dietary intake suggestions. To process this job, the auxiliary service proactively calls the main dbms API's Recipe Nutrition endpoint (GET /api/recipes/{recipe_id}/nutrition/) to extract detailed nutritional data for the selected recipes. Afterward, the client simply polls the main dbms API to check the report's generation status or to download the final PDF. Because nutritional data aggregation and PDF rendering are highly compute- and I/O-intensive tasks. Executing these operations synchronously on the main API server would block the main thread for extended periods, severely degrading system throughput and resulting in timeouts and unresponsiveness.
+The auxiliary service is an autonomous, event-driven microservice equipped with its own API and asynchronous worker, dedicated to generating personalized nutrition reports.
+
+Workflow:
+The process begins when a client submits a POST request through the Nginx API gateway, which routes the traffic directly to the auxiliary service. This request contains a list of selected recipes for dietary intake analysis. To guarantee a fast response time, the auxiliary API immediately enqueues a job event to RabbitMQ and returns a "pending" status to the client. In the background, the auxiliary worker consumes the event and proactively calls the main DBMS API's Recipe Nutrition endpoint (GET /api/recipes/{recipe_id}/nutrition/) over the internal network to extract detailed nutritional data. After aggregating the data and rendering the PDF file, the worker saves the report locally. Subsequently, the client periodically polls the auxiliary service via the Nginx gateway to ask if the generation is complete. Once the service confirms the work is done, the client then sends a separate GET request to download the final PDF.
+
+Justification:
+Because nutritional data aggregation and PDF layout rendering are highly compute- and I/O-intensive tasks. Executing these operations synchronously within the main DBMS API would block its main thread for extended periods. During peak traffic, this would exhaust the main server's worker pool, severely degrading overall system throughput and resulting in timeouts, unresponsiveness, and the failure of core database operations. 
 
 ---
 
@@ -159,7 +165,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-✏ _Put your diagram here_
+✏ ![Auxiliary Service Communication Diagram](uploads/aux_comm.png)
 
 ---
 
