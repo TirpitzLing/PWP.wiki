@@ -147,7 +147,7 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-The auxiliary service is an autonomous, event-driven microservice equipped with its own API and asynchronous worker, dedicated to generating personalized nutrition reports.
+The auxiliary service is an autonomous, event-driven microservice equipped with its own API and asynchronous worker, dedicated to generating weekly cooked nutrition reports.
 
 Workflow:
 The process begins when a client submits a POST request through the Nginx API gateway, which routes the traffic directly to the auxiliary service. This request contains a list of selected recipes for dietary intake analysis. To guarantee a fast response time, the auxiliary API immediately enqueues a job event to RabbitMQ and returns a "pending" status to the client. In the background, the auxiliary worker consumes the event and proactively calls the main DBMS API's Recipe Nutrition endpoint (GET /api/recipes/{recipe_id}/nutrition/) over the internal network to extract detailed nutritional data. After aggregating the data and rendering the PDF file, the worker saves the report locally. Subsequently, the client periodically polls the auxiliary service via the Nginx gateway to ask if the generation is complete. Once the service confirms the work is done, the client then sends a separate GET request to download the final PDF.
