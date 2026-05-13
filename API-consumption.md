@@ -91,9 +91,27 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ### GUI layout
 
-📑  **Content that must be included in the section**
+The following screenshots show every screen of the Daily Bowl client application.  These were captured directly from a running Flutter web build.
 
-Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from [https://zapier.com/blog/best-wireframe-tools/](https://zapier.com/blog/best-wireframe-tools/). [Pencil](http://pencil.evolus.vn/Default.html) is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
+| Screen | Screenshot |
+|---|---|
+| Explore Feed | ![](uploads/ui/Weixin%20Image_20260512215808_4176_233.jpg) |
+| Recipe Details Page | ![](uploads/ui/Weixin%20Image_20260512215811_4177_233.jpg) |
+| Categorized Recipe Page | ![](uploads/ui/Weixin%20Image_20260512215814_4178_233.jpg) |
+| Categories Detail | ![](uploads/ui/Weixin%20Image_20260512215816_4179_233.jpg) |
+| Saved Recipes Page | ![](uploads/ui/Weixin%20Image_20260512215821_4180_233.jpg) |
+| Profile Page | ![](uploads/ui/Weixin%20Image_20260512215824_4181_233.jpg) |
+| Profile Information Page | ![](uploads/ui/Weixin%20Image_20260512215826_4182_233.jpg) |
+| Allergies Setting Page | ![](uploads/ui/Weixin%20Image_20260512215828_4183_233.jpg) |
+| Log out | ![](uploads/ui/Weixin%20Image_20260512215829_4184_233.jpg) |
+| Login | ![](uploads/ui/Weixin%20Image_20260512215831_4185_233.jpg) |
+| Register Page | ![](uploads/ui/Weixin%20Image_20260512215832_4186_233.jpg) |
+| Profile Page - Edit My Recipes | ![](uploads/ui/Weixin%20Image_20260512215834_4187_233.jpg) |
+| Delete Recipe Prompt | ![](uploads/ui/Weixin%20Image_20260512215836_4188_233.jpg) |
+| Edit Recipes Details 1 | ![](uploads/ui/Weixin%20Image_20260512215839_4189_233.jpg) |
+| Edit Recipes Details 2 | ![](uploads/ui/Weixin%20Image_20260512215841_4190_233.jpg) |
+| Profile Page - Cooking Heatmap | ![](uploads/ui/Weixin%20Image_20260512215926_4191_233.jpg) |
+| Create Recipe Page | ![](uploads/ui/Weixin%20Image_20260512220006_4192_233.jpg) |
 
 ---
 
@@ -119,7 +137,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 - [x] The source code for the client application. 
 - [x] External libraries. You can also report them in the [README.md](app://obsidian.md/doc/README.md) if the libraries are very big or need to be installed.
-- [ ] The code for testing the application (if it exists).
+- [x] The code for testing the application (if it exists).
 - [ ] We recommend to include a set of scripts to run your application and tests (if they exist).
 - [ ] A [README.md](app://obsidian.md/doc/README.md) file containing:
     - [x] Dependencies (external libraries)
@@ -208,4 +226,5 @@ Provide a diagram that shows how the service communicates with other parts in th
 | Flutter App: Pages about Recipes | Tianyi Liu   | 20h                |
 | Flutter App: Pages about Users   | Anqi Zhou    | 20h                |
 | Test, Details and Debug          | All          | 20h                |
-| Auxiliary Service                | Junxuan Ling | 20h                |
+| Auxiliary Service                | Junxuan Ling | 15h                |
+| Auxiliary Service                | Tianyi Liu   | 15h                |
