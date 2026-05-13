@@ -112,6 +112,8 @@ The following screenshots show every screen of the Daily Bowl client application
 | Edit Recipes Details 2 | ![](uploads/ui/Weixin%20Image_20260512215841_4190_233.jpg) |
 | Profile Page - Cooking Heatmap | ![](uploads/ui/Weixin%20Image_20260512215926_4191_233.jpg) |
 | Create Recipe Page | ![](uploads/ui/Weixin%20Image_20260512220006_4192_233.jpg) |
+| Weekly Report 1 | ![](uploads/ui/Weixin Image_20260513051110_962_328.png) |
+| Weekly Report 2 | ![](uploads/ui/Weixin Image_20260513051130_963_328.png) |
 
 ---
 
